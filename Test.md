@@ -8,7 +8,7 @@ Also big H2
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
 
 ## Important information
-> `Important` Some important info here. 
+> **Important:** Some important info here. 
 
 ## Strikethrough
 Strikethrough uses two tildes: ~~Scratch this.~~
