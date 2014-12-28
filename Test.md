@@ -5,6 +5,11 @@ Big Header H1
 Also big H2
 ---
 
+## A normal header
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
+
+##<a id="link_me">A header with link #link_me</a>
+
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
 
 ## Important information
@@ -74,11 +79,12 @@ Line 4
 
 Line 6
 ```
-## Images
-![A logo](Images/testutil_big.png)
-
 ## Inner links
 [[Text for user here|PageNameHere]]  
+
+## Images for readme.md given that a folder _images_ exist
+![A logo](images/testutil_big.png)
+
 
 
 
