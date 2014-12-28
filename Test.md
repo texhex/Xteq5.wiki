@@ -83,6 +83,11 @@ Line 6
 ## Inner links
 [[Text for user here|PageNameGoesHere]]  
 
+## Image in this wiki need direct links
+
+Logo from _\images\ folder
+![A logo][_logo_full_url]
+
 
 ## Image for readme.md given that a folder _images_ exist
 ![A logo](images/testutil_big.png)
@@ -97,6 +102,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 http://nerdwin15.com/2013/08/adding-images-to-github-wiki-repo/
 
 
+[_logo_full_url]://raw.githubusercontent.com/texhex/testutil/master/images/testutil_small.png
 [_logo]:images/testutil_small.png
 [direct-ref-image]: https://my.site.com/image.jpg
 
