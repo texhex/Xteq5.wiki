@@ -4,5 +4,14 @@ dgdfdgf
 Important: dfgddgf
 ***
 
-__SDFJDJSJSD
+___
+SDFJDJSJSD
+___
+
 dfgdfgdf
+
+
+```python
+s = "Python syntax highlighting"
+print s
+```
