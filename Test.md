@@ -29,6 +29,7 @@ Install-BoxstarterPackage -ComputerName win7 -Package HelloWorld -Credential $cr
 
 
 Markdown | Less | Pretty
+--- | --- | ---
 *Still* | `renders` | **nicely**
 1 | 2 | 3
 *Still* | `renders` | **nicely**
