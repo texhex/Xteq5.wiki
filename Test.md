@@ -34,59 +34,17 @@ Install-BoxstarterPackage -ComputerName win7 -Package HelloWorld -Credential $cr
 
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
 
+***
+Horizontal lines
+***
 
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
 
 
-dgdfdgf
-
-sdfj sdjköf
-
 > **Important** sdklöjf skdfjs sdfjlh sdfjlöhs dfjklhsdf kljsdhf klsjdhf lshjfkl sfkljhsdlfk jklsdhf klsdjhfkl sdfhjklsdhj ööööööös fjlköasj dflöjasdflö jasdklöfj löaskdfjlöasd jfklöasdjf löasdjflö jasdlökfj asdlö
 
 
-sdflsjköf d
-
-sködfj ösldjf
-
----
-
----
-
-**Gnarf**
-
-___
-Important: bbbbb
-___
-
-
-***
-Important: cccc
-***
-
-
-
-
-
-___
-SDFJDJSJSD
-___
-
-dfgdfgdf
-
-
-```python
-s = "Python syntax highlighting"
-print s
-```
-
-```powershell
-s = "Python syntax highlighting"
-print s
-```
-
-
-
+## Tables
 
 Markdown | Less | Pretty
 --- | --- | ---
