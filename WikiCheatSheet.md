@@ -84,8 +84,12 @@ Line 6
 [[Text for user here|PageNameGoesHere]]  
 
 ## Image in this wiki need direct links
+View the image in the master branch, select image info in your browser, then copy the link
 
-Logo from _\images\ folder
+Example Logo from _\images\ folder
+![A logo](https://raw.githubusercontent.com/texhex/testutil/master/images/testutil_small.png)
+
+Works also with ref style image links
 ![A logo][_logo_full_url]
 
 
