@@ -8,9 +8,14 @@ Also big H2
 ## A normal header
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
 
-##<a id="link_me">A header with link #link_me</a>
+##<a id="link_me">A header with link _link_me_</a>
 
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
+
+##<a name="link_me">A header with name _link_me_</a>
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
+
 
 ## Important information
 > **Important:** Some important info here. 
