@@ -1,11 +1,22 @@
 dgdfdgf
 
+---
+Important: aaaaa
+---
+
+___
+Important: bbbbb
+___
+
+
 ***
-Important: dfgddgf
+Important: cccc
 ***
 
-> Important: sdklöjf skdfjs
+
+> *Important* sdklöjf skdfjs
 > x
+
 ___
 SDFJDJSJSD
 ___
