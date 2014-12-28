@@ -83,8 +83,19 @@ Line 6
 ## Inner links
 [[Text for user here|PageNameGoesHere]]  
 
-## Images for readme.md given that a folder _images_ exist
+
+## Image for readme.md given that a folder _images_ exist
 ![A logo](images/testutil_big.png)
+
+## Referenced image for readme.md given that a folder _images_ exist
+![A logo ref][_logo]
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
+
+
+
+[_logo]:images/testutil_small.png
+[direct-ref-image]: https://my.site.com/image.jpg
 
 
 
