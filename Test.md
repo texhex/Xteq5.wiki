@@ -62,10 +62,6 @@ Horizontal lines
 
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
 
-
-> **Important** sdklöjf skdfjs sdfjlh sdfjlöhs dfjklhsdf kljsdhf klsjdhf lshjfkl sfkljhsdlfk jklsdhf klsdjhfkl sdfhjklsdhj ööööööös fjlköasj dflöjasdflö jasdklöfj löaskdfjlöasd jfklöasdjf löasdjflö jasdlökfj asdlö
-
-
 ## Tables
 
 Markdown | Less | Pretty
@@ -85,7 +81,7 @@ Line 4
 Line 6
 ```
 ## Inner links
-[[Text for user here|PageNameHere]]  
+[[Text for user here|PageNameGoesHere]]  
 
 ## Images for readme.md given that a folder _images_ exist
 ![A logo](images/testutil_big.png)
