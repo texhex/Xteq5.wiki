@@ -1,7 +1,10 @@
 see https://github.com/adam-p/markdown-here/wiki/Markdown-Here-Cheatsheet
 
-Big Header
+Big Header H1
 ====
+Also big H2
+---
+
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
 
 ## Important information
@@ -15,6 +18,8 @@ Strikethrough uses two tildes: ~~Scratch this.~~
 
 _Italics_
 
+**_Bold and Italics_**
+
 ## Inline code
 Inline `code` has `back-ticks around` it.
 
@@ -25,7 +30,12 @@ $creds=Get-Credential win7\mwrock
 Install-BoxstarterPackage -ComputerName win7 -Package HelloWorld -Credential $creds
 ```
 
+## Other stuff
 
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
+
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
 
 
 dgdfdgf
@@ -40,7 +50,7 @@ sdflsjköf d
 sködfj ösldjf
 
 ---
-aaaaa
+
 ---
 
 **Gnarf**
