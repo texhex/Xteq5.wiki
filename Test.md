@@ -92,6 +92,9 @@ Line 6
 
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
 
+## Adding images directly to the wiki
+
+http://nerdwin15.com/2013/08/adding-images-to-github-wiki-repo/
 
 
 [_logo]:images/testutil_small.png
