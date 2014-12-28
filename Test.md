@@ -21,3 +21,11 @@ s = "Python syntax highlighting"
 print s
 ```
 
+**Install on another machine**
+```python
+$creds=Get-Credential win7\mwrock
+Install-BoxstarterPackage -ComputerName win7 `
+  -Package HelloWorld -Credential $creds
+```
+
+
