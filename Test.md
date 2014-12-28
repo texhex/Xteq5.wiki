@@ -77,7 +77,8 @@ Line 6
 ## Images
 ![A logo](Images/testutil_big.png)
 
-
+## Inner links
+[[Text for user here|PageNameHere]]  
 
 
 
