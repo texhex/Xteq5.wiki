@@ -2,7 +2,7 @@ see https://github.com/adam-p/markdown-here/wiki/Markdown-Here-Cheatsheet
 
 Big Header H1
 ====
-Also big H2
+Not that big (H2)
 ---
 
 ## A normal header
@@ -29,6 +29,13 @@ Strikethrough uses two tildes: ~~Scratch this.~~
 _Italics_
 
 **_Bold and Italics_**
+
+## Unorder lists
+- One Item
+- Second item
+
+Is this still on one line?
+
 
 ## Inline code
 Inline `code` has `back-ticks around` it.
