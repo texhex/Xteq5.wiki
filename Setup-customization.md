@@ -17,6 +17,24 @@
 * Therefore, it is suggested to first install TestUtil locally (see parameters above) and then configure it to load assets and tests from a network share
 * First, copy **all** files from `“%PROGRAMDATA%\TestUtil\"` to a network share. For example, copy them to `\\server\tools\TestUtilFiles`. The folder structure should be exactly the same as in the source folder (`\\server\tools\TestUtilFiles\assets`,`\\server\tools\TestUtilFiles\modules`etc.)
 
+* Next, configure TestUtil to use this path. To do so, open `TestUtil.exe.config` from `C:\Program Files\TestUtil\32bit` **AND** `C:\Program Files\TestUtil\64bit`. Change the XML entry `Folder` to the path where you have copied the files to. In this example, it should look like this (excerpt from file)
+```xml
+    <applicationSettings>
+        <TestUtilGUI.Properties.Settings>
+            <setting name="Folder" serializeAs="String">
+              <value>\\server\tools\TestUtilFiles</value> 
+            </setting>
+            <setting name="FolderIsRelative" serializeAs="String">
+                <value>False</value>
+            </setting>
+        </TestUtilGUI.Properties.Settings>
+    </applicationSettings>
+```
+>**Important:** This must be done two times, because TestUtil contains a x86 (folder `32bit`) and a x64 (folder `64bit`) executable.
+
+* Start TestUtil and see if it works. When these entries are in place, the user cannot change the folder and a message is displayed. 
+
+* Include these XML changes in your installation script and you are done.
 
 
 
