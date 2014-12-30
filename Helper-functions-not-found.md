@@ -14,9 +14,9 @@ At C:\dev\TestUtil\tests\Test1_Test_651 Using Helpers #1.ps1:15 char:5
 
 ***
 
-This module is included with the installation and is stored in `"%PROGRAMDATA%\TestUtil\modules"`. During installation, this file is also copied to the modules path of the current user: `"%HOMEPATH%\Documents\WindowsPowerShell\Modules"` to make the functions in it available for all PowerShell sessions.
+This module is included with the installation and stored in `"%PROGRAMDATA%\TestUtil\modules"`. During installation, this file is also copied to the modules path of the current user: `"%HOMEPATH%\Documents\WindowsPowerShell\Modules"` to make the functions available for all PowerShell sessions.
 
-You can solve this error by either running setup.exe again or copying the folder `TestUtilHelpers` from `%ProgramData%` to the above noted path in `%HOMEPATH%`. 
+You can solve this error by either running the installation again or copying the folder `TestUtilHelpers` from `%ProgramData%` to the above noted path in `%HOMEPATH%`. 
 
 More information about module locations can be found on MSDN: 
 
