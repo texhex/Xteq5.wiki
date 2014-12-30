@@ -1,14 +1,14 @@
 
 C:\Users\TeX HeX\AppData\Local\Temp\TestUtil_Setup_Log.txt
 
-**Installation:**
+**Silent Install command:**
 
- start /wait TestUtilSetup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /NORESTARTAPPLICATIONS /LOG="%TEMP%\TestUtil_Setup_Log.txt"
+ `start /wait "Install" "C:\path\to\setup\TestUtilSetup.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /NORESTARTAPPLICATIONS /LOG="%TEMP%\TestUtil_Setup_Log.txt"`
   
-**Remove:**
+**Silent remove:**
  
- unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="%TEMP%\TestUtil_Remove_Log.txt"
+ `start /wait "Remove" "C:\Program Files\TestUtil\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="%TEMP%\TestUtil_Remove_Log.txt"`
  
-"C:\Program Files\TestUtil\unins000.exe"
+
 
 
