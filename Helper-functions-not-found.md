@@ -12,6 +12,8 @@ At C:\dev\TestUtil\tests\Test1_Test_651 Using Helpers #1.ps1:15 char:5
     + FullyQualifiedErrorId : CommandNotFoundException
 ```
 
-This module is included with the installation and is stored in `%PROGRAMDATA%\TestUtil\modules`. During installation, this file is also copied to the modules path of the current user: `%HOMEPATH%
+This module is included with the installation and is stored in `%PROGRAMDATA%\TestUtil\modules`. During installation, this file is also copied to the modules path of the current user: `%HOMEPATH%\Documents\WindowsPowerShell\Modules`.
+
+
 
 
