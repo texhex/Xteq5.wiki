@@ -1,4 +1,4 @@
 <!-- comment here -->
 [[Wiki Home|Home]]
 
-[Downloads](master/downloads)
+[Downloads](https://github.com/texhex/testutil/releases)
