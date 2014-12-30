@@ -1,4 +1,4 @@
 <!-- comment here -->
-[[Home|Home]]
+[[Wiki Home|Home]]
 
 [Downloads](master/downloads)
