@@ -38,6 +38,9 @@
 
 * For more advanced scenarios, you can use the parameter `FolderIsRelative`. If this value is true, TestUtil will append `FolderPath` to the path it was started from. For example, if `FolderPath` is `..\..\files` and TestUtil.exe is located at `\\server\somepath\tools\TestUtil\32bit`, the resulting folder will be `\\server\somepath\tools\files`.
 
+## Changing the user configuration
 
+*  The user configuration can be found at ^`user.config` e.g. `C:\Users\User1\AppData\Local\TestUtil`
+* 
 
 [1]:http://www.jrsoftware.org/isinfo.php
