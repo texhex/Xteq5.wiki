@@ -36,7 +36,8 @@
 
 * Include these XML changes in your installation script and you are done.
 
-* For more advanced scenarios, you can use 
+* For more advanced scenarios, you can use the parameter `FolderIsRelative`. If this value is true, TestUtil will append `FolderPath` to the path it was started from. For example, if `FolderPath` is `..\..\files` and TestUtil.exe is located at `\\server\somepath\tools\TestUtil\32bit`, the resulting folder will be `\\server\somepath\tools\files`.
+
 
 
 [1]:http://www.jrsoftware.org/isinfo.php
