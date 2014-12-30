@@ -40,7 +40,7 @@
 
 ## Changing the user configuration
 
-*  The user configuration can be found at ^`user.config` e.g. `C:\Users\User1\AppData\Local\TestUtil`
-* 
+*  The user configuration can be found in a subfolder in `"%HOMEPATH%\AppData\Local\TestUtil"` e.g. `C:\Users\User1\AppData\Local\TestUtil`
+
 
 [1]:http://www.jrsoftware.org/isinfo.php
