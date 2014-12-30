@@ -1,7 +1,14 @@
 This page documents some of the design decision in TestUtil.
 
-- That the resulting report uses three indicators for the result (Color, [Glyphicon](http://glyphicons.com/) and text) is to make sure the user can clearly see the result. Icons might not be displayed because of technical errors (or screen readers might ignore them), colors can be ignored (if someone is color blind) and text alone does not provide enough visual feedback to easily see what the result is.
+- That the resulting report uses three indicators for the result (Color, [Glyphicon][1] and text) is to make sure the user can clearly see the result. Icons might not be displayed because of technical errors (or screen readers might ignore them), colors can be ignored (if someone is color blind) and text alone does not provide enough visual feedback to easily see what the result is.
 
 - A hashtable is used as the result since this object type is often used within PowerShell itself (e.g. in [about_Requires](http://technet.microsoft.com/en-us/library/hh847765.aspx) or the new DSC feature) and it also allows later extensions without breaking existing code. The inspiration came from the [answer](http://stackoverflow.com/a/10108756/612954) of [Christian Bari](http://christianbari.prosite.com/) on a StackOverflow question
 
+- A faulty [module][2] (that is, PowerShell is not able to parse it) will result in TestUtil to fail totally and throwing an exception. This was done because the message about the faulty module is generated only **once**. This means, the first asset or test would have included a message about the faulty module and thus fail, but all others would continue to work. The asset or test trying to utilize the module would have no message why the module is not available. This happens because PowerShell preloads all modules at the beginning. This would be very hard to debug and therefore TestUtil fails when a faulty module is detected.
+
+
 - That the object names within the source code often use smurf naming is because I fail at naming things.
+
+
+[1]: http://glyphicons.com/
+[2]: http://msdn.microsoft.com/en-us/library/dd878324%28v=vs.85%29.aspx
