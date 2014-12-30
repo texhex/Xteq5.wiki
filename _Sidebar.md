@@ -1,5 +1,6 @@
-<!-- comment here -->
+<!-- Sidebar -->
 
+[[Wiki Home|Home]]
 
 [Downloads](https://github.com/texhex/testutil/releases)
 
