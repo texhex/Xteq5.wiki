@@ -36,6 +36,7 @@
 
 * Include these XML changes in your installation script and you are done.
 
+* For more advanced scenarios, you can use 
 
 
 [1]:http://www.jrsoftware.org/isinfo.php
