@@ -1,5 +1,6 @@
+## Silent installation and remove commands
 
-C:\Users\TeX HeX\AppData\Local\Temp\TestUtil_Setup_Log.txt
+* As setup tool [Inno Setup][1] is used so the command line parameters are easy.
 
 **Silent Install command:**
 
@@ -12,3 +13,4 @@ C:\Users\TeX HeX\AppData\Local\Temp\TestUtil_Setup_Log.txt
 
 
 
+[1]:http://www.jrsoftware.org/isinfo.php
