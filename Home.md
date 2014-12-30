@@ -5,6 +5,8 @@ Welcome to the **TestUtil** wiki!
 
 * To learn about some of the design decisions, see [[Design decisions|Design Decisions]]
 
+* If you get errors about _Test-TUActive_ or _Get-TUAssetValue_, see [[Helper functions not found|Helper functions not found]]
+
 * To silently install it (or to use it from a network path), see [[Setup customization|Setup customization]]
 
 
