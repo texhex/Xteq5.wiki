@@ -9,7 +9,10 @@
 **Silent remove:**
  
  `start /wait "Remove" "C:\Program Files\TestUtil\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="%TEMP%\TestUtil_Remove_Log.txt"`
- 
+
+## Installing TestUtil to a network path
+
+* Except  
 
 
 
