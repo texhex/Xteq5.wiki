@@ -1,7 +1,9 @@
 Welcome to the **TestUtil** wiki!
 
 
-If you ended up here and to find a download link, please see [Releases][1].
+* To download TestUtil, please go to [Releases][1].
+
+
 
 
 
