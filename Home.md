@@ -5,7 +5,7 @@ Welcome to the **TestUtil** wiki!
 
 * To learn about some of the design decisions, see [[Design decisions|Design Decisions]]
 
-
+* To silently install it (or to use it from a network path), see [[Setup customization|Setup customization]]
 
 
 
