@@ -88,8 +88,15 @@ Line 4
 Line 6
 ```
 ## Inner links
+
+Directly link wiki page by name:
+[[Setup customization]]
+
+Wiki page link with alternate text:
 [[Text for user here|PageNameGoesHere]]  
+
 [[Go Home|Home]]
+
 
 ## Image in this wiki need direct links
 View the image in the master branch, select image info in your browser, then copy the link
