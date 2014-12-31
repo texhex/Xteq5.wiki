@@ -5,8 +5,8 @@ This page documents some of the design decision in TestUtil.
 - A hash table is used as the result for several reasons 
   * This object type is often used within PowerShell itself (e.g. in [about_Requires][4] or the new [DSC][3] feature). The inspiration came from this [answer](http://stackoverflow.com/a/10108756/612954) of [Christian Bari](http://christianbari.prosite.com/) on a StackOverflow question
   * PowerShell allows a very easy syntax to create a hash table `$myHashtable = @{Key1 = "Data1"; Key2 = "Data2"}`
-  * It allows later extensions without breaking existing code but using additional keys
-  * A "populated" output stream that contains output the script author created by accident (e.g. strings that are meant as message) would normally break the execution. Because a hash table is used, TestUtil can ignore any output that is **not** a hash table and thus wrong objects will not be a problem. 
+  * It allows later extensions without breaking existing code by using additional keys
+  * A "polluted" output stream that contains output the script author created by accident (e.g. strings that are meant as message) would normally break the script. Because a hash table is used, TestUtil can ignore any output that is **not** a hash table and thus wrong objects will not be a problem. As long as the wrong output is not a hash table of course.
 
 - A faulty [module][2] (that is, PowerShell is not able to parse it or when the execution policy does not allow it to be executed) will result in TestUtil to fail totally and throwing an exception. This was done because the message about the faulty module is generated only **once**. This means, the first asset or test would have included a message about the faulty module and thus fail, but all others would continue to work. The asset or test trying to utilize the module would have no message why the module is not available. This happens because PowerShell preloads all modules at the beginning. This would be very hard to debug and therefore TestUtil fails when a faulty module is detected.
 
