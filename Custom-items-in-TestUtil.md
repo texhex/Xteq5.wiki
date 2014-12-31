@@ -12,6 +12,8 @@ I'm still trying to get this done.
 
 **TODO: Pre-definied variables: $TestUtilEngineVersion, $TestUtilAssets, $TestUtilActive
 
+**TODO: Why not enforce Best Pract. automatically? Because of side effects! 
+
 **	$VerbosePreference  = Continue
 	- Use this for debugging a script within TestUtil
 **
