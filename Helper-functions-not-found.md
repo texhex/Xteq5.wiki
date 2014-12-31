@@ -2,7 +2,7 @@ In order to use the helper functions for PowerShell (**Test-TUActive** and **Get
 
 If this module is not found, you receive an error message like this:
 
-```ps2
+```PowerShell
 Test-TUActive : The term 'Test-TUActive' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the 
 name, or if a path was included, verify that the path is correct and try again.
 At C:\dev\TestUtil\tests\Test1_Test_651 Using Helpers #1.ps1:15 char:5
