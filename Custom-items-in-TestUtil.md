@@ -14,9 +14,8 @@ I'm still trying to get this done.
 
 ## Asset result
 
->**NOTE:** All examples use `$Result` as the variable name to return. TestUtil does **NOT** require any special name for the result.
+>**NOTE:** All examples use `$Result` as the variable name to return - this name is **NOT** required.
 
-Example:
 ```powershell
 #The variable name you use is not important, just the fields (.Data etc.) are important
 $MyNameIsBond_JamesBond = @{Data = "Some data"; Text = "Asset description"}
