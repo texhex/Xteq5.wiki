@@ -47,7 +47,7 @@ If there is an error while executing the script for an asset, the result will be
 
 ##<a name="assetexample"> Asset examples </a>
 
->**NOTE:** All examples use `$Result` as the variable name to return - this name is **NOT** required.
+>**NOTE:** All examples use `$Result` as the variable name to return but this name of the result variable is **NOT** required.
 
 ```powershell
 #The variable name you use is not important, just the fields (.Data etc.) are important
