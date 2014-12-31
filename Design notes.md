@@ -6,7 +6,7 @@ This page documents some of the design decision in TestUtil.
 
 - A faulty [module][2] (that is, PowerShell is not able to parse it or when the execution policy does not allow it to be executed) will result in TestUtil to fail totally and throwing an exception. This was done because the message about the faulty module is generated only **once**. This means, the first asset or test would have included a message about the faulty module and thus fail, but all others would continue to work. The asset or test trying to utilize the module would have no message why the module is not available. This happens because PowerShell preloads all modules at the beginning. This would be very hard to debug and therefore TestUtil fails when a faulty module is detected.
 
-- Because of IndentedTextWriter Class using in TestUtil.Engine, we need FULL PERMISSION trust. I don't know if this is still an issue with .NET 4.5
+- Because of _IndentedTextWriter_ Class used in _TestUtil.Engine_, we need FULL PERMISSION trust. I don't know if this is still an issue with .NET 4.5
 
 - That the object names within the source code often use smurf naming is because I fail at naming things.
 
