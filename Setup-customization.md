@@ -30,11 +30,13 @@
         </TestUtilGUI.Properties.Settings>
     </applicationSettings>
 ```
->**Important:** This must be done two times, because TestUtil contains a x86 (folder `32bit`) and a x64 (folder `64bit`) executable.
+>**IMPORTANT:** This must be done two times, because TestUtil contains a x86 (folder `32bit`) and a x64 (folder `64bit`) executable.
 
-* Start TestUtil and see if it works. When these entries are in place, the user cannot change the folder and a message is displayed. 
+* Start `TestUtilLauncher.exe` and see if it works. When these entries are in place, the user cannot change the folder and a message is displayed. 
 
 * Include these XML changes in your installation script and you are done.
+
+>**IMPORTANT:** Always use `TestUtilLauncher.exe` as the entry point, **NOT** `TestUtil.exe`. The launcher will make sure that the matching bitness version (32 or 64 bit) is started.
 
 * For more advanced scenarios, you can use the parameter `FolderIsRelative`. If this value is true, TestUtil will append `FolderPath` to the path it was started from. For example, if `FolderPath` is `..\..\files` and TestUtil.exe is located at `\\server\somepath\tools\TestUtil\32bit`, the resulting folder will be `\\server\somepath\tools\files`.
 
