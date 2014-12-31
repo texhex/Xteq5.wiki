@@ -5,7 +5,7 @@ Welcome to the **TestUtil** wiki!
 
 * For a description how to create your own assets and tests, see [[Custom items in TestUtil]]
 
-* For silent install instructions (or to use it from a network path), see [[Setup customization|Setup customization]]
+* For silent install instructions (or to use it from a network path), see [[Setup customization]]
 
 * To learn about some of the design decisions, see [[Design notes|Design notes]]
 
