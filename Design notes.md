@@ -2,7 +2,7 @@ This page documents some of the design decision in TestUtil.
 
 - That the resulting report uses three indicators for the result (Color, [Glyphicon][1] and text) is to make sure the user can clearly see the result. Icons might not be displayed because of technical errors (or screen readers might ignore them), colors can be ignored (if someone is color blind) and text alone does not provide enough visual feedback to easily see what the result is.
 
-- A hash table is used as the result for several reasons 
+- A hash table is used as the result for several reasons: 
   * This object type is often used within PowerShell itself (e.g. in [about_Requires][4] or the new [DSC][3] feature). The inspiration came from this [answer](http://stackoverflow.com/a/10108756/612954) of [Christian Bari](http://christianbari.prosite.com/) on a StackOverflow question
   * PowerShell allows a very easy syntax to create a hash table `$myHashtable = @{Key1 = "Data1"; Key2 = "Data2"}`
   * It allows later extensions without breaking existing code by using additional keys
