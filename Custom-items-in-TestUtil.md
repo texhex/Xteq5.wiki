@@ -12,6 +12,33 @@ I'm still trying to get this done.
 
 ***************
 
+## Asset result
+
+>**NOTE:** All examples use `$Result` as the variable name to return. TestUtil does **NOT** require any special name for the result.
+
+Example:
+```powershell
+#The variable name you use is not important, just the fields (.Data etc.) are important
+$MyNameIsBond_JamesBond = @{Data = "Some data"; Text = "Asset description"}
+$MyNameIsBond_JamesBond
+```
+
+
+
+Return that this asset does not apply to the system
+```powershell
+$Result = @{Data = ""; }
+$Result.Data=$PSVersionTable.PSVersion
+$Result
+```
+
+
+```powershell
+$Result = @{Data = ""; }
+$Result.Data=$PSVersionTable.PSVersion
+$Result
+```
+
 ##<a name="further">Further reading</a>
 
 * [Understanding Streams, Redirection, and Write-Host in PowerShell](http://blogs.technet.com/b/heyscriptingguy/archive/2014/03/30/understanding-streams-redirection-and-write-host-in-powershell.aspx)
