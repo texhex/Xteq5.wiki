@@ -33,9 +33,11 @@ $ErrorActionPreference = 'Stop'
 
 ##<a name="assetresult"> Asset result </a>
 
-An asset collects information about the environment and displays it. This data can also be used by a test.
+An asset collects information about the environment and displays it. The data can also be retrieved by a test. 
 
-All assets need to be saved to the `\assets` sub folder. 
+* All assets need to be saved to the `\assets` sub folder. 
+* Assets can currently only return STRING, BOOL, INT or VERSION within `.Data`. Any other data type will be brutally converted to string. 
+
 
 They only support the following two states:
 
