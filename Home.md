@@ -7,9 +7,9 @@ Welcome to the **TestUtil** wiki!
 
 * For silent install instructions (or to use it from a network path), see [[Setup customization]]
 
-* To learn about some of the design decisions, see [[Design notes|Design notes]]
+* To learn about some of the design decisions, see [[Design notes]]
 
-* If you get errors about _Test-TUActive_ or _Get-TUAssetValue_, see [[Helper functions not found|Helper functions not found]]
+* If you get errors about _Test-TUActive_ or _Get-TUAssetValue_, see [[If helper functions are not found|Helper functions not found]]
 
 
 
