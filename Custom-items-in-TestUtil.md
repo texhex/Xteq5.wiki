@@ -23,7 +23,7 @@ $MyNameIsBond_JamesBond
 ```
 
 
-Return that this asset does not apply to the system by returning an empty string `Data`.
+Return that this asset does not apply to the system by returning an empty string in `Data`.
 ```powershell
 $Result = @{Data = ""; }
 $Result
