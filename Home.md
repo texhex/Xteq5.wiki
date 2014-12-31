@@ -3,11 +3,15 @@ Welcome to the **TestUtil** wiki!
 
 * To download TestUtil, please go to [Releases][_releases].
 
-* System requirements are documented in [README.md][_readme].
+* System requirements are documented in [README.md][_readme_requirements].
+
+* For silent install instructions (or to use it from a network path), see [[Setup customization]]
 
 * For a description how to create your own assets and tests, see [[Custom items in TestUtil]]
 
-* For silent install instructions (or to use it from a network path), see [[Setup customization]]
+
+
+_readme_requirements
 
 * To learn about some of the design decisions, see [[Design notes]]
 
@@ -20,7 +24,8 @@ Welcome to the **TestUtil** wiki!
 
 
 [_releases]:https://github.com/texhex/testutil/releases
-[_readme]:https://github.com/texhex/testutil/blob/master/README.md
+[_readme_requirements]:https://github.com/texhex/testutil/blob/master/README.md#system-requirements
+[_readme_contribute]:https://github.com/texhex/testutil/blob/master/README.md#contribute
 
 
 
