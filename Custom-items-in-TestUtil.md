@@ -1,6 +1,16 @@
-Some text here
+Not finished!
+
+I'm still trying to get this done.
+
+***************
 
 **TODO: Write about write-warning**
+
+**	$VerbosePreference  = Continue
+	- Use this for debugging a script within TestUtil
+**
+
+***************
 
 ##<a name="further">Further reading</a>
 
