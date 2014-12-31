@@ -52,6 +52,8 @@ If there is an error while executing the script for an asset, the result will be
 ```powershell
 #The variable name you use is not important, just the fields (.Data etc.) are important
 $MyNameIsBond_JamesBond = @{Data = "Some data"; Text = "Asset description"}
+
+#short form of: write-output $MyNameIsBond_JamesBond
 $MyNameIsBond_JamesBond
 ```
 
