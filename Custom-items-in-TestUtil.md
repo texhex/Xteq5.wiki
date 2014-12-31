@@ -23,20 +23,29 @@ $MyNameIsBond_JamesBond
 ```
 
 
-
-Return that this asset does not apply to the system
+Return that this asset does not apply to the system by returning an empty string `Data`.
 ```powershell
 $Result = @{Data = ""; }
+$Result
+```
+
+Using `$null` does also work:
+
+```powershell
+$Result = @{Data = $null; }
+$Result
+```
+
+Return the version of PowerShell used:
+
+```powershell
+#create the hashtable
+$Result = @{Data = ""; }
+#return a value
 $Result.Data=$PSVersionTable.PSVersion
 $Result
 ```
 
-
-```powershell
-$Result = @{Data = ""; }
-$Result.Data=$PSVersionTable.PSVersion
-$Result
-```
 
 ##<a name="further">Further reading</a>
 
