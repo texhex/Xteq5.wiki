@@ -12,6 +12,24 @@ I'm still trying to get this done.
 
 ***************
 
+##<a name="bestpractices"> Best Practices Header </a>
+
+```PowerShell
+#Short description of script
+#Author name
+#v1.02
+
+#Script requires PowerShell 4.0 or higher - http://blogs.msdn.com/b/powershell/archive/2009/02/06/requires-your-scripts.aspx
+#require -version 4.0
+
+#Guard against common code errors - http://technet.microsoft.com/en-us/library/ff730970.aspx
+Set-StrictMode -version 2.0
+
+#Terminate on errors - http://blogs.technet.com/b/heyscriptingguy/archive/2010/03/08/hey-scripting-guy-march-8-2010.aspx
+$ErrorActionPreference = 'Stop'
+
+```
+
 ##<a name="assetresult"> Asset result </a>
 
 An asset collects information about the environment and displays it. This data can also be used by a test.
@@ -24,6 +42,7 @@ They only support the following two states:
 * Successful (`Data` contains something)
 
 If there is an error while executing the script for an asset, the result will be **Fatal**.
+
 
 ##<a name="assetexample"> Asset examples </a>
 
