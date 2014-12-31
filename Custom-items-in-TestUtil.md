@@ -92,7 +92,7 @@ $Result.Data=$PSVersionTable.PSVersion
 $Result
 ```
 
-##<a name="assets"> Assets </a>
+##<a name="tests"> Tests </a>
 
 * Result can be:
 
