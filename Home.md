@@ -9,9 +9,7 @@ Welcome to the **TestUtil** wiki!
 
 * For a description how to create your own assets and tests, see [[Custom items in TestUtil]]
 
-
-
-_readme_requirements
+* Want to contribute? Awesome! Please see [Contribute][_readme_contribute]
 
 * To learn about some of the design decisions, see [[Design notes]]
 
