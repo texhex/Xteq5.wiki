@@ -23,7 +23,7 @@ Welcome to the **TestUtil** wiki!
 
 [_releases]:https://github.com/texhex/testutil/releases
 [_readme_requirements]:https://github.com/texhex/testutil/blob/master/README.md#system-requirements
-[_readme_contribute]:https://github.com/texhex/testutil/blob/master/README.md#contribute
+[_readme_contribute]:https://github.com/texhex/testutil/blob/master/README.md#contributions
 
 
 
