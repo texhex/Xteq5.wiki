@@ -6,6 +6,8 @@ I'm still trying to get this done.
 
 **TODO: Write about write-warning**
 
+**TODO: Add notice that TU will loop over all results until it find a hashtable
+
 **	$VerbosePreference  = Continue
 	- Use this for debugging a script within TestUtil
 **
@@ -90,6 +92,8 @@ $Result
 * [Understanding Streams, Redirection, and Write-Host in PowerShell](http://blogs.technet.com/b/heyscriptingguy/archive/2014/03/30/understanding-streams-redirection-and-write-host-in-powershell.aspx)
 
 * [Effective PowerShell Item 7: Understanding “Output”](http://rkeithhill.wordpress.com/2007/09/16/effective-powershell-item-7-understanding-output/)
+
+* [Suppressing return values in PowerShell functions](http://blogs.msdn.com/b/powershell/archive/2006/07/31/suppressing-return-values-in-powershell-functions.aspx)
 
 * [about_Return](http://technet.microsoft.com/en-us/library/hh847760.aspx)
 
