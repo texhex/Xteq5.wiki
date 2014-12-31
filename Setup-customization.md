@@ -1,6 +1,6 @@
 ## Silent installation and remove commands
 
-* As setup tool [Inno Setup][1] is used so the command line parameters are easy.
+* As setup tool [Inno Setup][1] is used.
 
 **Silent Install command:**
 
