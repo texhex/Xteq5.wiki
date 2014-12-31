@@ -39,10 +39,11 @@ $Result
 Return the version of PowerShell used:
 
 ```powershell
-#create the hashtable
+#Create the hashtable
 $Result = @{Data = ""; }
-#return a value
+#Store the PowerShell version in DATA
 $Result.Data=$PSVersionTable.PSVersion
+#Add the variable as output. This is the same as: write-output $Result
 $Result
 ```
 
