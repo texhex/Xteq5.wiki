@@ -8,6 +8,10 @@ I'm still trying to get this done.
 
 **TODO: Add notice that TU will loop over all results until it find a hashtable
 
+**TODO: Add Test-TUActive and Get-TUAssetValue
+
+**TODO: Pre-definied variables: $TestUtilEngineVersion, $TestUtilAssets, $TestUtilActive
+
 **	$VerbosePreference  = Continue
 	- Use this for debugging a script within TestUtil
 **
