@@ -12,7 +12,20 @@ I'm still trying to get this done.
 
 ***************
 
-## Asset result
+##<a name="assetresult"> Asset result </a>
+
+An asset collects information about the environment and displays it. This data can also be used by a test.
+
+All assets need to be saved to the `\assets` sub folder. 
+
+They only support the following two states:
+
+* Does not apply (empty `Data`)
+* Successful (`Data` contains something)
+
+If there is an error while executing the script for an asset, the result will be **Fatal**.
+
+##<a name="assetexample"> Asset examples </a>
 
 >**NOTE:** All examples use `$Result` as the variable name to return - this name is **NOT** required.
 
