@@ -1,7 +1,9 @@
 Welcome to the **TestUtil** wiki!
 
 
-* To download TestUtil, please go to [Releases][1].
+* To download TestUtil, please go to [Releases][_releases].
+
+* System requirements are documented in [README.md][_readme].
 
 * For a description how to create your own assets and tests, see [[Custom items in TestUtil]]
 
@@ -17,6 +19,8 @@ Welcome to the **TestUtil** wiki!
 
 
 
-[1]:https://github.com/texhex/testutil/releases
+[_releases]:https://github.com/texhex/testutil/releases
+[_readme]:https://github.com/texhex/testutil/blob/master/README.md
+
 
 
