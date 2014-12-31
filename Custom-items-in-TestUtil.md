@@ -33,7 +33,7 @@ $ErrorActionPreference = 'Stop'
 
 ```
 
-##<a name="assetresult"> Asset result </a>
+##<a name="assets"> Assets </a>
 
 An asset collects information about the environment and displays it. The data can also be retrieved by a test. 
 
@@ -85,6 +85,18 @@ $Result.Data=$PSVersionTable.PSVersion
 #Add the variable as output. This is the same as: write-output $Result
 $Result
 ```
+
+##<a name="assets"> Assets </a>
+
+* Result can be:
+
+* Major (alias Fail)
+* Minor
+* DoesNotApply (alias n/a)
+* Success (alias OK)
+* Inconclusive
+
+The case (upper or lowercase) for testresult does not count. SUCCESS is handled the same way as succESS or SuCCeSS.
 
 
 ##<a name="further">Further reading</a>
