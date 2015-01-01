@@ -8,4 +8,6 @@
 
 [[Setup customization]]
 
+[[Design notes]]
+
 [Repository](https://github.com/texhex/testutil/)
