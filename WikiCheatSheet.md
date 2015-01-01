@@ -128,5 +128,8 @@ http://nerdwin15.com/2013/08/adding-images-to-github-wiki-repo/
 [direct-ref-image]: https://my.site.com/image.jpg
 
 
+<!--
+Edited locally
+-->
 
 
