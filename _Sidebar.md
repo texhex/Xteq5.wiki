@@ -6,4 +6,6 @@
 
 [License](https://github.com/texhex/testutil/blob/master/license/LICENSE.txt)
 
+[Setup customization]
+
 [Repository](https://github.com/texhex/testutil/)
