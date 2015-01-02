@@ -6,8 +6,6 @@ I'm still trying to get this done.
 
 **TODO: Write about write-warning**
 
-**TODO: Add notice that TU will loop over all results until it find a hashtable
-
 **TODO: Add Test-TUActive and Get-TUAssetValue
 
 **TODO: Pre-definied variables: $TestUtilEngineVersion, $TestUtilAssets, $TestUtilActive
@@ -274,7 +272,7 @@ To check this correctly, a total of three tests are required:
   
 ##<a name="testexample">Test examples</a>
 
-To indicate that the test _Does not apply_, you can use an empty string, `n/a` or `$null` to indicate it:  
+To indicate that the test _Does not apply_, you can use an empty string, `n/a` or `$null`:  
 ```powershell
 #this all means DoesNotApply
 $Result = @{Data = ""; }
@@ -292,7 +290,7 @@ $Result
 
 To indicate that a major issue was found, use `Major` or `Fail`:
 ```powershell
-$Result = @{Data = "Minor"; }
+$Result = @{Data = "Major"; }
 $Result = @{Data = "Fail"; }
 $Result
 ```
@@ -303,7 +301,7 @@ $Result = @{Data = "Minor"; }
 $Result
 ```
 
-To indicate that your script is missing data in order to provide a correct result, use `Inconclusive`. Please note that this should only be used when the test condition is optional.
+To indicate that your script is missing data to provide a correct result, use `Inconclusive`. Please note that this should only be used when the test condition is optional.
 ```powershell
 $Result = @{Data = "Inconclusive"; }
 $Result
@@ -319,14 +317,37 @@ $Result = @{Data = "n/a"; Text = "Some explanation"; }
 $Result
 ```
 
-If your script reports either `Major`, `Minor` or `Inconclusive`, TestUtil will "promote" the value of `Text` to contain a description what went wrong, because the original text (What the test checks) isn't that important any more.
+If your script reports either `Major`, `Minor` or `Inconclusive`, TestUtil will "promote" the value of `Text` to a description what went wrong, because the original text (What the test checks) isn't that important any more.
 
 ```powershell
-$Result = @{Data = "Major"; Text = "Registy value HKCU/Software/myStr not found"; }
+$Result = @{Data = "Major"; Text = "Detailed description why MAJOR is reported"; }
 
 $Result
 ```
-   
+
+This allows you to provide default data when a test isn't required:
+
+```powershell
+ #Default values. 
+ $Result = @{Data = "n/a"; Text = "If TotalSuperApp is installed, check if it has the required /Decoration registry path"; }
+
+ if (test-path HKCU:\SOFTWARE\TotalSuperApp) {
+    
+    #TotalSuperApp is found, start check 
+    if (-Not (test-path HKCU:\SOFTWARE\TotalSuperApp\Decoration)) {
+       #Value was not found! Return MAJOR
+       $Result.Data="Fail"
+       
+       #Provide the exact path probed
+       $Result.Text="HKCU:\SOFTWARE\TotalSuperApp\Decoration not found"        
+    }
+
+ } else {
+    #TotalSuperApp is not installed, use default values which will result in "DoesNotApply" 
+ }   
+
+ $Result
+```
 
 
 
@@ -334,7 +355,7 @@ $Result
 
 Share codes by using modules. 
 
-See [Installing Modules](http://msdn.microsoft.com/en-us/library/dd878350%28v=vs.85%29.aspx).
+See 
 
 ##<a name="advanced">Advanced techniques</a>
 
@@ -363,6 +384,8 @@ See [Installing Modules](http://msdn.microsoft.com/en-us/library/dd878350%28v=vs
 
 * [Windows PowerShell Modules](http://msdn.microsoft.com/en-us/library/dd878324%28v=vs.85%29.aspx)
 
+* [Installing Modules](http://msdn.microsoft.com/en-us/library/dd878350%28v=vs.85%29.aspx)
+* 
 * [How to Create PowerShell Script Modules and Module Manifests](http://mikefrobbins.com/2013/07/04/how-to-create-powershell-script-modules-and-module-manifests/)
 
 * [PowerShell SnapIns vs. Modules](http://blog.codeinside.eu/2013/03/08/powershell-snapins-vs-modules/)
@@ -372,6 +395,7 @@ See [Installing Modules](http://msdn.microsoft.com/en-us/library/dd878350%28v=vs
 * [Write-Host Considered Harmful](http://www.jsnover.com/blog/2013/12/07/write-host-considered-harmful/)
 
 * [Stop using write-host](http://powershell.com/cs/blogs/donjones/archive/2012/04/06/2012-scripting-games-commentary-stop-using-write-host.aspx)
+
 
 
 
