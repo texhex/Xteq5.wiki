@@ -145,14 +145,12 @@ $Result
 ```
 
 Using `$null` does also work:
-
 ```powershell
 $Result = @{Data = $null; }
 $Result
 ```
 
 Returning `n/a` can also be used for _Does not apply_ 
-
 ```powershell
 $Result = @{Data = "n/a"; }
 $Result
@@ -160,7 +158,6 @@ $Result
 
 
 Return the version of PowerShell used:
-
 ```powershell
 #Create the hash table
 $Result = @{Data = ""; }
@@ -173,7 +170,6 @@ $Result
 ```
 
 If you want to provide a detailed description what the asset is good for, return a value for `Text`.
-
 ```powershell
 #Create the hash table
 $Result = @{Data = ""; Text = "This text will be displayed in the report as detailed description"; }
@@ -185,7 +181,6 @@ $Result
 ```
 
 By default, the file name of the script (without _.ps1_) will be used as the name for the asset. If you want to change this, return a value for `Name`.
-
 ```powershell
 #Create the hash table
 $Result = @{Data = ""; Name = "My custom asset name"; Text = "This text will be displayed in the report as detailed description"; }
@@ -196,7 +191,6 @@ $Result
 ```
 
 The contents of the hash table can be changed at any time. 
-
 ```powershell
 #Create the hashtable
 $Result = @{Data = "Data missing"; Name = "What name"; Text = "I do not care"; }
@@ -301,7 +295,7 @@ $Result = @{Data = "Minor"; }
 $Result
 ```
 
-To indicate that your script is missing data to provide a correct result, use `Inconclusive`. Please note that this should only be used when the test condition is optional.
+To indicate that your script is missing data to provide a correct result, use `Inconclusive`. Please note that this should only be used when the test is about a condition that is **optional**. If you do not have enough data for a result for a required condition, the better matching result is `Major`. 
 ```powershell
 $Result = @{Data = "Inconclusive"; }
 $Result
@@ -349,6 +343,32 @@ This allows you to provide default data when a test isn't required:
  $Result
 ```
 
+By default, the file name of the script (without _.ps1_) will be used as the name for the test. If you want to change this, return a value for `Name`.
+```powershell
+#Create the hash table
+$Result = @{Data = ""; Name = "MyTest; Text = "Detailed description"; }
+
+$Result.Data="OK"
+
+$Result
+```
+
+The contents of the hash table can be changed at any time. 
+```powershell
+#Create the hashtable
+$Result = @{Data = "Major"; Name = "No name"; Text = "I do not care"; }
+
+#Use other values
+$Result.Data="OK"
+$Result.Name="Better name"
+$Result.Text="Just an example"
+
+$Result
+```
+
+##<a name="assetvaluesintest">Using asset values within tests</a>
+
+
 
 
 ##<a name="modules">Modules</a>
@@ -357,9 +377,61 @@ Share codes by using modules.
 
 See 
 
-##<a name="advanced">Advanced techniques</a>
+##<a name="advanced">Additional notes</a>
 
-* Custome values inside the hash table
+* When TestUtil is executed, additonal variables are available. `$TestUtilEngineVersion` contains the binrary version of TestUtil used. Here's an example for an asset that returns the version of TestUtil:
+ 
+```powershell
+$Result = @{Name = "TestUtilEngine_Version"; Data = ""; Text = "Version of TestUtil used"}
+$Result.Data=$TestUtilEngineVersion
+$Result
+```
+
+* The variable `$TestUtilActive` always contains `$true` and can be used to detect if the script is executed by TestUtil: 
+
+```powershell
+$Result = @{Name = "ExecutedFromTestUtil"; Data = ""; Text = "Is this script executed with TestUtil or not"}
+
+if (test-path variable:TestUtilActive) {
+   #Executed within TestUtil
+   $Result.Data="Running in TestUtil"
+ } else {
+   #Not running within TestUtil
+   $Result.Data= "TestUtil is nowhere to be seen"
+}
+
+$Result
+```
+
+* The module `TestUtilHelpers` is automatically installed with TestUtil and contains a function `Test-TUActive` that makes this test a little bit easier. 
+
+```powershell
+if (Test-TUActive) {    
+   #Executed within TestUtil
+   $Result.Data="Running in TestUtil"
+} else {
+   #Not running within TestUtil
+   $Result.Data= "TestUtil is nowhere to be seen"
+}
+```
+
+* If, for whatever reason, you want to add additional fields to the hash table, you can. TestUtil ignores any fields it does not know:
+
+```powershell
+$result = @{Data = "Data read by TestUtil"; Text = "Description"}
+
+#Now add some fields to this hashtable
+$result.MyAdditonalField1 = "Some data"
+$result.VersionOfPSObject = [PSObject].Assembly.GetName().Version
+$result.___FirstField ="First!"
+
+#TestUtil will ignores the additional fields
+$result
+```
+
+
+  
+* 
 * Polluted output stream does not make problems
 * write-verbose etc. 
 
