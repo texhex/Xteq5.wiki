@@ -67,14 +67,14 @@ The first two lines there should contain some data about the author and at least
 #v1.0
 ```
 
-Defined which minimum PowerShell version is required to execute this script. For more details, please see [#requires your scripts](http://blogs.msdn.com/b/powershell/archive/2009/02/06/requires-your-scripts.aspx).
+**#require:** Defined which minimum PowerShell version is required to execute this script. For more details, please see [#requires your scripts](http://blogs.msdn.com/b/powershell/archive/2009/02/06/requires-your-scripts.aspx).
 
 ```PowerShell
 #This script requires PowerShell 4.0 or higher 
 #require -version 4.0
 ```
 
-Out of the box, PowerShell does enforce coding rules. For example, if you declare a variable `$tempData="important"` but have a typo when trying to use it (`$zempData`), PowerShell will assume that you want to create a new variable named `$zempData`. 
+**Set-StrictMode:** Out of the box, PowerShell does enforce coding rules. For example, if you declare a variable `$tempData="important"` but have a typo when trying to use it (`$zempData`), PowerShell will assume that you want to create a new variable named `$zempData`. 
 
 This can lead to very hard to find errors. Using `Set-StrictMode -version 2.0` prevents this type of errors. For more details, please see [Set-StrictMode Cmdlet](http://technet.microsoft.com/en-us/library/ff730970.aspx).
 
@@ -82,7 +82,8 @@ This can lead to very hard to find errors. Using `Set-StrictMode -version 2.0` p
 #Guard against common code errors
 Set-StrictMode -version 2.0
 ```
- 
+
+**$ErrorActionPreference:** 
 
 
 Terminate script on errors - http://blogs.technet.com/b/heyscriptingguy/archive/2010/03/08/hey-scripting-guy-march-8-2010.aspx
