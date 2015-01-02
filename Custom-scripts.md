@@ -1,5 +1,3 @@
-##<a name="general">General</a>
-
 TestUtil is designed for extensibility using PowerShell scripts. At the end, all it does is executing normal PowerShell scripts (_*.ps1_) and presenting the result in a (hopefully) user friendly way.
 
 It supports Assets, which collect information about the environment/computer and Tests, that check if something is as expected or not. Shared code can be stored in standard PowerShell modules. 
