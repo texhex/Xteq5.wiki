@@ -12,8 +12,6 @@ I'm still trying to get this done.
 
 **TODO: Pre-definied variables: $TestUtilEngineVersion, $TestUtilAssets, $TestUtilActive
 
-**TODO: Why not enforce Best Pract. automatically? Because of side effects! 
-
 **	$VerbosePreference  = Continue
 	- Use this for debugging a script within TestUtil
 **
@@ -108,7 +106,7 @@ $MyNameIsBond_JamesBond
 
 ##<a name="asset"> Asset </a>
 
-An asset retrieves information about the environment and display it for the user to review. If data was returned, this data can also be retrieved by a test. All assets need to be saved to the `\assets` sub folder. 
+An asset retrieves information about the environment (computer, user, software, settings etc.) and display it for the user to review. If data was returned, this data can also be retrieved by a test. All assets need to be saved to the `\assets` sub folder. 
 
 **NOTE:** Assets can currently only return STRING, BOOL, INT or VERSION in `Data`. Any other data type will be brutally converted to string. 
 
@@ -204,12 +202,14 @@ The contents of the hash table can be changed at any time.
 #Create the hashtable
 $Result = @{Data = "Data missing"; Name = "What name"; Text = "I do not care"; }
 
+#Use other values
 $Result.Data="Correct data"
 $Result.Name="Better name"
 $Result.Text="Just an example"
 
 $Result
 ```
+
 
 
 
@@ -236,6 +236,8 @@ Share codes by using modules.
 * Custome values inside the hash table
 * Polluted output stream does not make problems
 * write-verbose etc. 
+
+* Please note that not all modules are available on every platform. For example, the module `NetAdapter` is only available on Windows 8/Server 2012 (or higher) but not on Windows 7 ([Source](http://community.spiceworks.com/topic/408975-get-netadapter-not-available-in-powershell-4-0-on-windows-7)). The scripting guy has a function for [module availability](http://blogs.technet.com/b/heyscriptingguy/archive/2010/07/11/hey-scripting-guy-weekend-scripter-checking-for-module-dependencies-in-windows-powershell.aspx), or you use the lazy way: `(get-module NetAdapter).Count = 0 #not available` 
 
 ##<a name="further">Further reading</a>
 
