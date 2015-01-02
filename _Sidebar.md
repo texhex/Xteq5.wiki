@@ -6,6 +6,8 @@
 
 [License](https://github.com/texhex/testutil/blob/master/license/LICENSE.txt)
 
+[[Custom scripts]]
+
 [[Setup customization]]
 
 [[Design notes]]
