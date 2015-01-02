@@ -53,6 +53,7 @@ Example asset in PowerShell ISE
 The result inside the HTML report:
 ![report result](images/example1_report.png)
 
+![A logo](images/testutil_big.png)
 
 
 
