@@ -14,6 +14,11 @@ I'm still trying to get this done.
 	- Use this for debugging a script within TestUtil
 **
 
+  
+* 
+* Polluted output stream does not make problems
+* write-verbose etc. 
+
 ***************
 
 
@@ -368,6 +373,45 @@ $Result
 
 ##<a name="assetvaluesintest">Using asset values within tests</a>
 
+ In case you want to start several tests depending of a given configuration, you can of course check this in each test separately. However, you can also create one asset and use the result of this asset using the helper function `Get-TUAssetValue` (from modules `TestUtilHelpers`). 
+
+* First, we create an asset that checks for the wanted configuration:
+
+```powershell
+#set to DoesNotApply by default
+$Result = @{Data = "n/a"; Name = "TotalSuperApp_Installed"; Text = "Is TotalSuperApp installed"; }
+
+ if (test-path HKCU:\SOFTWARE\TotalSuperApp) {    
+    #TotalSuperApp is found
+    $Result.Data=$true
+ }   
+
+$Result
+```
+
+* Next, we access this value inside a test using `Get-TUAssetValue`:
+
+```powershell
+
+#Default is MAJOR because we expect TotalSuperApp to be installed
+$Result = @{ Data = "Major"; Text= "Is TotalSuperApp installed"}  
+
+#returns $false if TotalSuperApp_Installed asset can not be found
+$valueasset = Get-TUAssetValue " TotalSuperApp_Installed" $false
+  
+if ($valueasset -eq $true) {    
+    $Result.Data="OK"; 
+    #TotalSuperApp_Installed reported $true
+} else {  
+    #Either the asset TotalSuperApp_Installed didn’t find the software,
+    #or we are running outside tesutil
+    
+    $Result.Data="Major" #that we set this again is just for illustration
+    $Result.Text="TotalSuperApp is not installed"
+}  
+
+$Result 
+```
 
 
 
@@ -375,11 +419,12 @@ $Result
 
 Share codes by using modules. 
 
-See 
+* Please note that not all pre-installed modules are available on every platform. For example, the module `NetAdapter` is only available on Windows 8/Server 2012 (or higher) but not on Windows 7 ([Source](http://community.spiceworks.com/topic/408975-get-netadapter-not-available-in-powershell-4-0-on-windows-7)). The scripting guy has a function for [module availability](http://blogs.technet.com/b/heyscriptingguy/archive/2010/07/11/hey-scripting-guy-weekend-scripter-checking-for-module-dependencies-in-windows-powershell.aspx), or you use the lazy way: `(get-module NetAdapter).Count = 0 #not available` 
+
 
 ##<a name="advanced">Additional notes</a>
 
-* When TestUtil is executed, additonal variables are available. `$TestUtilEngineVersion` contains the binrary version of TestUtil used. Here's an example for an asset that returns the version of TestUtil:
+* When TestUtil is executed, additonal variables are available. `$TestUtilEngineVersion` contains the binary version of TestUtil. Here's an example for an asset:
  
 ```powershell
 $Result = @{Name = "TestUtilEngine_Version"; Data = ""; Text = "Version of TestUtil used"}
@@ -430,12 +475,6 @@ $result
 ```
 
 
-  
-* 
-* Polluted output stream does not make problems
-* write-verbose etc. 
-
-* Please note that not all modules are available on every platform. For example, the module `NetAdapter` is only available on Windows 8/Server 2012 (or higher) but not on Windows 7 ([Source](http://community.spiceworks.com/topic/408975-get-netadapter-not-available-in-powershell-4-0-on-windows-7)). The scripting guy has a function for [module availability](http://blogs.technet.com/b/heyscriptingguy/archive/2010/07/11/hey-scripting-guy-weekend-scripter-checking-for-module-dependencies-in-windows-powershell.aspx), or you use the lazy way: `(get-module NetAdapter).Count = 0 #not available` 
 
 ##<a name="further">Further reading</a>
 
