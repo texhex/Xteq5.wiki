@@ -104,7 +104,7 @@ $MyNameIsBond_JamesBond
 ```
 
 
-##<a name="asset">Asset</a>
+##<a name="asset">Asset script</a>
 
 An asset retrieves information about the environment (computer, user, software, settings etc.) and display it for the user to review. If data was returned, this data can also be retrieved by a test. All assets need to be saved to the `\assets` sub folder. 
 
@@ -214,7 +214,7 @@ $Result
 
 
 
-##<a name="tests">Test</a>
+##<a name="tests">Test script</a>
 
 A test checks if a condition is in a wanted state, or not.  _Condition_ means anything you define, from registry values, software availability, directory existence up to the current state of a network adapter. Anything you can access with PowerShell can be used.
 
@@ -257,7 +257,7 @@ It is very important to think about the condition you want to check and if the r
 
 * Imagine a scenario where ACME Corp. uses a software called _TotalSuperApp_. 
 * In order to use it correctly, another software is required to be installed that enhances _TotalSuperApp_: XEnhancements.  
-* _ XEnhancements_ registes itself in the registry value `HKCU\Software\TotalSuperApp\ExtensionDllPath`, so _TotalSuperApp_ is able to use the DLL
+* _XEnhancements_ registes itself in the registry value `HKCU\Software\TotalSuperApp\ExtensionDllPath`, so _TotalSuperApp_ is able to use the DLL
 * If the value doesn’t exist, _TotalSuperApp_ is useless for ACME Corp as important functions are missing. 
 
 At first glance, all that is needed is a single test that checks if `HKCU\Software\TotalSuperApp\ExtensionDllPath` exists. But this would leave out three important conditions:
@@ -274,34 +274,59 @@ To check this correctly, a total of three tests are required:
   
 ##<a name="testexample">Test examples</a>
 
-To return a _Does not apply_ state, return the following:
+To indicate that the test _Does not apply_, you can use an empty string, `n/a` or `$null` to indicate it:  
 ```powershell
+#this all means DoesNotApply
 $Result = @{Data = ""; }
-$Result
-```
-
-You can also use an empty string, `n/a` or `$null` to indicate _Does not apply_.  
-```powershell
 $Result = @{Data = "n/a"; }
+$Result = @{Data = $null; }
 $Result
 ```
 
+To indicate that the test did not find any issues, use `Success` or `OK`:
+```powershell
+$Result = @{Data = "Success"; }
+$Result = @{Data = "OK"; }
+$Result
+```
 
+To indicate that a major issue was found, use `Major` or `Fail`:
+```powershell
+$Result = @{Data = "Minor"; }
+$Result = @{Data = "Fail"; }
+$Result
+```
 
+To indicate that a minor, not that important, issue was found, use `Minor`:
+```powershell
+$Result = @{Data = "Minor"; }
+$Result
+```
 
+To indicate that your script is missing data in order to provide a correct result, use `Inconclusive`. Please note that this should only be used when the test condition is optional.
+```powershell
+$Result = @{Data = "Inconclusive"; }
+$Result
+```
  
+**NOTE:** The capitalization (upper or lowercase) for any of these result does not count. `SUCCESS` is handled the same way as `succESS` or `SuCCeSs`.
 
-Result can can be:
+If you want to provide a detailed description what the test is good for, return a value for `Text`.
 
-* Major (alias Fail)
-* Minor
-* DoesNotApply (alias n/a)
-* Success (alias OK)
-* Inconclusive
+```powershell
+$Result = @{Data = "n/a"; Text = "Some explanation"; }
 
-The capitalization (upper or lowercase) for result does not count. `SUCCESS` is handled the same way as `succESS` or `SuCCeSs`.
+$Result
+```
 
-Always prefer several small tests over a single (big) test.
+If your script reports either `Major`, `Minor` or `Inconclusive`, TestUtil will "promote" the value of `Text` to contain a description what went wrong, because the original text (What the test checks) isn't that important any more.
+
+```powershell
+$Result = @{Data = "Major"; Text = "Registy value HKCU/Software/myStr not found"; }
+
+$Result
+```
+   
 
 
 
