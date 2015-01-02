@@ -230,6 +230,25 @@ Status (Alias) | Meaning
 
 Please keep the following in mind when developing your own tests:
 
+* A test should check one, and only one, condition:
+  * A wrong result from a test can lead to more confusion than having no test at all. Hence, the smaller a test is, the less likely it contains a coding error that could lead to an incorrect result.
+ * Always prefer several individual and smaller tests over one big test
+* If you test reports anything else than _Success_ or _Does not apply_, and the name of the test is not unambiguously, return a detailed description in `Text`
+* A test should be named in a positive manner:
+ * `$Return.Name = "TotalSuperAppInstalled"`
+ * `$Return.Data = $true`
+  * **DO NOT** use a negated name as double negation can lead to confusion:
+     * `$Return.Name = "TotalSuperAppNotInstalled"`
+     * `$Return.Data = $false`
+* The name of a test should make it clear what is tested
+ * `$Return.Name = "Office 2010 Installed"`
+ * **DO NOT** use a name that is only understandable by insiders
+     * `$Return.Name = "MSOv14 found"`
+* If your test checks a list, stop the test as soon as you find one incorrect item:
+  * For example, a test that checks the environment variable `%PATH%` for non-existing paths, should stop as soon as an non-existing path is found
+ * **DO NOT** try to include all incorrect items as this is confusing for the user 
+* Please use the <a href="#best-practices-header">Best Practices Header</a> whenever possible
+
 
 
 ##<a name="testcorreclty">Writing tests correctly</a> 
@@ -252,9 +271,8 @@ To check this correctly, a total of three tests are required:
 * _XEnhancements_ is installed (return MAJOR if not)
 * ExtensionDllPath registry value exists and points to an existing file (return MAJOR if not)
 
-If you wonder why this would require three scripts instead of one, here  
-
-
+  
+##<a name="testexample">Test examples</a>
 
 To return a _Does not apply_ state, return the following:
 ```powershell
