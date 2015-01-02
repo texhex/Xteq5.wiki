@@ -39,25 +39,11 @@ $ErrorActionPreference = 'Stop'
 
 ```
 
-##<a name="assets"> Assets </a>
+##<a name="general"> General </a>
 
-An asset collects information about the environment and displays it. The data can also be retrieved by a test. 
+TestUtil is diesnged from the groun for 
 
-* All assets need to be saved to the `\assets` sub folder. 
-* Assets can currently only return STRING, BOOL, INT or VERSION within `.Data`. Any other data type will be brutally converted to string. 
-
-
-They only support the following two states:
-
-* Does not apply (empty `Data`)
-* Successful (`Data` contains something)
-
-If there is an error while executing the script for an asset, the result will be **Fatal**.
-
-
-##<a name="assetexample"> Asset examples </a>
-
->**NOTE:** All examples use `$Result` as the variable name for the result, but this name is **NOT** required.
+>**NOTE:** All examples use `$Result` as the variable name for the values to be returned, but this name is **NOT** required.
 
 ```powershell
 #The variable name you use is not important, just the fields (.Data etc.) are important
@@ -66,6 +52,23 @@ $MyNameIsBond_JamesBond = @{Data = "Some data"; Text = "Asset description"}
 #short form of: write-output $MyNameIsBond_JamesBond
 $MyNameIsBond_JamesBond
 ```
+
+
+##<a name="assets"> Assets </a>
+
+An asset retrieves information about the environment and display it for the user to review. If data was returned, it can also be retrieved by a test later on. All assets need to be saved to the `\assets` sub folder. 
+
+* Assets can currently only return STRING, BOOL, INT or VERSION in `Data`. Any other data type will be brutally converted to string. 
+
+Assets support the following states:
+
+* _Does not apply_ (empty `Data` or `Data` contains `n/a`)
+* _Successful_ (`Data` is not empty, `$null` or `n/a`)
+
+If there is an error executing the script, _Fatal_ (Crashed) will be used as the result. 
+
+##<a name="assetexample"> Asset examples </a>
+
 
 
 Return that this asset does not apply to the system by returning an empty string in `Data`.
@@ -81,20 +84,70 @@ $Result = @{Data = $null; }
 $Result
 ```
 
+Returning `n/a` can also be used for _Does not apply_ 
+
+```powershell
+$Result = @{Data = "n/a"; }
+$Result
+```
+
+
 Return the version of PowerShell used:
 
 ```powershell
-#Create the hashtable
+#Create the hash table
 $Result = @{Data = ""; }
+
 #Store the PowerShell version in DATA
 $Result.Data=$PSVersionTable.PSVersion
+
 #Add the variable as output. This is the same as: write-output $Result
 $Result
 ```
 
+If you want to provide a detailed description what the asset is good for, return a value for `Text`.
+
+```powershell
+#Create the hash table
+$Result = @{Data = ""; Text = "This text will be displayed in the report as detailed description"; }
+
+#This value will be shown on the report as the result
+$Result.Data="Some data"
+
+$Result
+```
+
+By default, the file name of the script (without _.ps1_) will be used as the name for the asset. If you want to change this, return a value for `Name`.
+
+```powershell
+#Create the hash table
+$Result = @{Data = ""; Name = "My custom asset name"; Text = "This text will be displayed in the report as detailed description"; }
+
+$Result.Data="Some data"
+
+$Result
+```
+
+The contents of the hash table can be changed at any time. 
+
+```powershell
+#Create the hashtable
+$Result = @{Data = "Data missing"; Name = "What name"; Text = "I do not care"; }
+
+$Result.Data="Correct data"
+$Result.Name="Better name"
+$Result.Text="Just an example"
+
+$Result
+```
+
+
+
 ##<a name="tests"> Tests </a>
 
-* Result can be:
+Always prefer several small tests over a single (big) test. 
+
+Result can can be:
 
 * Major (alias Fail)
 * Minor
@@ -104,9 +157,19 @@ $Result
 
 The case (upper or lowercase) for testresult does not count. SUCCESS is handled the same way as succESS or SuCCeSS.
 
+##<a name="modules"> Modules </a>
+
+Share codes by using modules. 
+
+##<a name="advanced"> Advanced techniques </a>
+
+* Custome values inside the hash table
+* Polluted output stream does not make problems
+* write-verbose etc. 
 
 ##<a name="further">Further reading</a>
 
+** Return values and PowerShell streams **
 * [Understanding Streams, Redirection, and Write-Host in PowerShell](http://blogs.technet.com/b/heyscriptingguy/archive/2014/03/30/understanding-streams-redirection-and-write-host-in-powershell.aspx)
 
 * [Effective PowerShell Item 7: Understanding “Output”](http://rkeithhill.wordpress.com/2007/09/16/effective-powershell-item-7-understanding-output/)
@@ -115,11 +178,23 @@ The case (upper or lowercase) for testresult does not count. SUCCESS is handled 
 
 * [about_Return](http://technet.microsoft.com/en-us/library/hh847760.aspx)
 
+** Hash tables **
+
 * [Working with Hash Tables](http://technet.microsoft.com/en-us/library/ee692803.aspx)
 
-* TestUtil does not support Write-Host: 
-  * [Write-Host Considered Harmful](http://www.jsnover.com/blog/2013/12/07/write-host-considered-harmful/)
-  * [Stop using write-host](http://powershell.com/cs/blogs/donjones/archive/2012/04/06/2012-scripting-games-commentary-stop-using-write-host.aspx)
+** Modules **
+
+* [Windows PowerShell Modules](http://msdn.microsoft.com/en-us/library/dd878324%28v=vs.85%29.aspx)
+
+* [How to Create PowerShell Script Modules and Module Manifests](http://mikefrobbins.com/2013/07/04/how-to-create-powershell-script-modules-and-module-manifests/)
+
+* [PowerShell SnapIns vs. Modules](http://blog.codeinside.eu/2013/03/08/powershell-snapins-vs-modules/)
+
+** TestUtil does not support Write-Host ** 
+
+* [Write-Host Considered Harmful](http://www.jsnover.com/blog/2013/12/07/write-host-considered-harmful/)
+
+* [Stop using write-host](http://powershell.com/cs/blogs/donjones/archive/2012/04/06/2012-scripting-games-commentary-stop-using-write-host.aspx)
 
 
 
