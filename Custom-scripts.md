@@ -133,7 +133,7 @@ Please keep the following in mind when developing your own asset:
  * `$Return.Name = "Graphics Card Type"`
  * **DO NOT** use a name that is only an acronym:
     * `$Return.Name = "GPU"`
-* Please use the [[#Best Practise Header]] whenever possible
+* Please use the <a href="#Best-Practise-Header">Best Practices Header</a> whenever possible
 
 
 
