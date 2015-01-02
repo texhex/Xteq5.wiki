@@ -1,11 +1,11 @@
 ***
 ***
 ***
-### Please see [[Custom-items-in-TestUtil]]
+### Please see [[Custom scripts]]
 ***
 ***
 ***
 
 
 
->**NOTE:** This link is included in a lot of scripts.
+**NOTE:** This link is included in a lot of scripts.
