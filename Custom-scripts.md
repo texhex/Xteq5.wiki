@@ -6,7 +6,6 @@ I'm still trying to get this done.
 
 **TODO: Write about write-warning**
 
-**TODO: Add Test-TUActive and Get-TUAssetValue
 
 **TODO: Pre-definied variables: $TestUtilEngineVersion, $TestUtilAssets, $TestUtilActive
 
@@ -389,7 +388,7 @@ $Result = @{Data = "n/a"; Name = "TotalSuperApp_Installed"; Text = "Is TotalSupe
 $Result
 ```
 
-* Next, we access this value inside a test using `Get-TUAssetValue`:
+* Access this value inside a test using `Get-TUAssetValue`:
 
 ```powershell
 
@@ -413,6 +412,7 @@ if ($valueasset -eq $true) {
 $Result 
 ```
 
+* `Get-TUAssetValue` uses the variable `$TestUtilAssets` which contains the values of all assets that were executed successful. It does not contain entries for assets that did not apply or where script errors were found.
 
 
 ##<a name="modules">Modules</a>
@@ -474,6 +474,7 @@ $result.___FirstField ="First!"
 $result
 ```
 
+* In case you wish to return additional data (if there is some problem without your script in TestUtil), you can use `write-warning "my text"`. TestUtil will display this additional text when you click on your script (asset or test) within the HTML report.  You can also use `write-verbose` or `write-debug`, but please remember that these commands require chaning `$VerbosePreference` or `$DebugPreference` before.
 
 
 ##<a name="further">Further reading</a>
