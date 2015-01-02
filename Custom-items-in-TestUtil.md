@@ -41,7 +41,20 @@ $ErrorActionPreference = 'Stop'
 
 ##<a name="general"> General </a>
 
-TestUtil is diesnged from the groun for 
+TestUtil is designed for extensibility using PowerShell scripts. At the end, all it does is executing normal PowerShell scripts (_*.ps1_) and presenting the result in a (hopefully) user friendly way.
+
+It supports Assets, which collect information about the environment/computer and Tests, that check if something is as expected or not.
+
+To develop your own asset or test, you can use the PowerShell script environment of your choice as the scripts will run fine outside TestUtil.
+
+Example asset in PowerShell ISE
+![ise_result](images/example1_ise.png)
+
+The result inside the HTML report:
+![report_result](images/example1_report.png)
+
+
+
 
 >**NOTE:** All examples use `$Result` as the variable name for the values to be returned, but this name is **NOT** required.
 
