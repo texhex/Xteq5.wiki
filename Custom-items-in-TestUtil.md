@@ -21,24 +21,6 @@ I'm still trying to get this done.
 ***************
 
 
-##<a name="bestpractices"> Best Practices Header </a>
-
-```PowerShell
-#Short description of script
-#Author name
-#v1.02
-
-#Script requires PowerShell 4.0 or higher - http://blogs.msdn.com/b/powershell/archive/2009/02/06/requires-your-scripts.aspx
-#require -version 4.0
-
-#Guard against common code errors - http://technet.microsoft.com/en-us/library/ff730970.aspx
-Set-StrictMode -version 2.0
-
-#Terminate on errors - http://blogs.technet.com/b/heyscriptingguy/archive/2010/03/08/hey-scripting-guy-march-8-2010.aspx
-$ErrorActionPreference = 'Stop'
-
-```
-
 ##<a name="general"> General </a>
 
 TestUtil is designed for extensibility using PowerShell scripts. At the end, all it does is executing normal PowerShell scripts (_*.ps1_) and presenting the result in a (hopefully) user friendly way.
@@ -55,7 +37,56 @@ To develop your own asset or test, you can use the PowerShell script environment
 
 Please use *PowerShell ISE* (_%windir%\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe_) or *PowerGUI* (http://www.powergui.org) to develop your scripts. Notepad.exe and running TestUtil after each change is only something for people that like pain.
 
-The script is only required to return a hash table with the key `Data` which will be used as the result. The hash table can also contain `Name` and/or `Text`. What they do is explained later. 
+The script is only required to return a hash table with the key `Data` which will be used as the result. The hash table can also contain `Name` and/or `Text`. What they do is explained later.
+
+
+##<a name="bestpractices"> Best Practices Header </a>
+
+Beside that the script must return a hash table, there is no other requirement for a script to be executed successfully inside TestUtil.
+
+However, it is recommended that you add this header to your script as it makes things a lot easier:
+
+```PowerShell
+#(Your name)
+#(Version of script)
+
+#This script requires PowerShell 4.0 or higher 
+#require -version 4.0
+
+#Guard against common code errors
+Set-StrictMode -version 2.0
+
+#Terminate script on errors 
+$ErrorActionPreference = 'Stop'
+
+```
+
+The first two lines there should contain some data about the author and at least the script version. For example:
+```PowerShell
+#Author: Rainer Zufall
+#v1.0
+```
+
+Defined which minimum PowerShell version is required to execute this script. For more details, please see [#requires your scripts](http://blogs.msdn.com/b/powershell/archive/2009/02/06/requires-your-scripts.aspx).
+
+```PowerShell
+#This script requires PowerShell 4.0 or higher 
+#require -version 4.0
+```
+
+Out of the box, PowerShell does enforce coding rules. For example, if you declare a variable `$tempData="important"` but have a typo when trying to use it (`$zempData`), PowerShell will assume that you want to create a new variable named `$zempData`. 
+
+This can lead to very hard to find errors. Using `Set-StrictMode -version 2.0` prevents this type of errors. For more details, please see [Set-StrictMode Cmdlet](http://technet.microsoft.com/en-us/library/ff730970.aspx).
+
+```PowerShell
+#Guard against common code errors
+Set-StrictMode -version 2.0
+```
+ 
+
+
+Terminate script on errors - http://blogs.technet.com/b/heyscriptingguy/archive/2010/03/08/hey-scripting-guy-march-8-2010.aspx
+
 
 ##<a name="resulthashtable"> Result hash table name</a>
 
@@ -70,9 +101,9 @@ $MyNameIsBond_JamesBond
 ```
 
 
-##<a name="assets"> Assets </a>
+##<a name="asset"> Asset </a>
 
-An asset retrieves information about the environment and display it for the user to review. If data was returned, it can also be retrieved by a test later on. All assets need to be saved to the `\assets` sub folder. 
+An asset retrieves information about the environment and display it for the user to review. If data was returned, this data can also be retrieved by a test. All assets need to be saved to the `\assets` sub folder. 
 
 **NOTE:** Assets can currently only return STRING, BOOL, INT or VERSION in `Data`. Any other data type will be brutally converted to string. 
 
@@ -84,20 +115,20 @@ Assets support the following states:
 
 Please keep the following in mind when developing your own asset:
 
-* An asset should return a usable value, or nothing at all (_Does not apply_). 
+* An asset should return a usable value, or nothing at all (_Does not apply_): 
   * Value found: `$Return.Data = "367.1.2.3"`
   * Nothing found: `$Return.Data = "n/a"`
-  * **DO NOT** return non informative data.
+  * **DO NOT** return non informative data:
      * `$Return.Data = "0.0.0.0"`
-* An asset should be named in a positive manner
+* An asset should be named in a positive manner:
  * `$Return.Name = "IsLaptop"`
  * `$Return.Data = $true`
   * **DO NOT** use a negated name as double negation can lead to confusion:
      * `$Return.Name = "IsNotADesktop"`
      * `$Return.Data = $true`
-* The name of an asset should make it clear what the assets shows
+* The name of an asset should make it clear what the assets shows:
  * `$Return.Name = "Graphics Card Type"`
- * **DO NOT** use a name that is only an acronym
+ * **DO NOT** use a name that is only an acronym:
     * `$Return.Name = "GPU"`
 
 
@@ -189,7 +220,7 @@ Result can can be:
 * Success (alias OK)
 * Inconclusive
 
-The case (upper or lowercase) for testresult does not count. SUCCESS is handled the same way as succESS or SuCCeSS.
+The capitalization (upper or lowercase) for result does not count. `SUCCESS` is handled the same way as `succESS` or `SuCCeSs`.
 
 ##<a name="modules"> Modules </a>
 
