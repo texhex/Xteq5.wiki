@@ -13,7 +13,7 @@ Welcome to the **TestUtil** wiki!
 
 * To learn about some of the design decisions, see [[Design notes]]
 
-* If you get errors about _Test-TUActive_ or _Get-TUAssetValue_, see [[If helper functions are not found|Helper functions not found]]
+* If you get errors about _Test-TUActive_ or _Get-TUAssetValue_, see [[Helper functions]]
 
 
 
