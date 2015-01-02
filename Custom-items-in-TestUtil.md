@@ -47,13 +47,12 @@ It supports Assets, which collect information about the environment/computer and
 
 To develop your own asset or test, you can use the PowerShell script environment of your choice as the scripts will run fine outside TestUtil.
 
-Example asset in PowerShell ISE
-![ise result][_example1ise]
 
-The result inside the HTML report:
-![report result][_example1report]
+* ![ise result][_example1ise] **Asset executed using PowerShell ISE:**
 
+* ![report result][_example1report] **Same script inside the TestUtil HTML report:**
 
+Please use PowerShell ISE (%windir%\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe) or PowerGUI (http://www.powergui.org) to develop your scripts. Notepad.exe and running TestUtil after each change is only something for people that like pain.
 
 
 >**NOTE:** All examples use `$Result` as the variable name for the values to be returned, but this name is **NOT** required.
