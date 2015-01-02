@@ -48,12 +48,11 @@ It supports Assets, which collect information about the environment/computer and
 To develop your own asset or test, you can use the PowerShell script environment of your choice as the scripts will run fine outside TestUtil.
 
 Example asset in PowerShell ISE
-![ise result](images/example1_ise.png)
+![ise result][_example1ise]
 
 The result inside the HTML report:
-![report result](images/example1_report.png)
+![report result][_example1report]
 
-![A logo](images/testutil_big.png)
 
 
 
@@ -209,6 +208,12 @@ Share codes by using modules.
 * [Write-Host Considered Harmful](http://www.jsnover.com/blog/2013/12/07/write-host-considered-harmful/)
 
 * [Stop using write-host](http://powershell.com/cs/blogs/donjones/archive/2012/04/06/2012-scripting-games-commentary-stop-using-write-host.aspx)
+
+
+
+
+[_example1ise]:https://raw.githubusercontent.com/texhex/testutil/master/images/example1_ise.png
+[_example1report]:https://raw.githubusercontent.com/texhex/testutil/master/images/example1_report.png
 
 
 
