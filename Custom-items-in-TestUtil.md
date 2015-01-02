@@ -53,10 +53,13 @@ To develop your own asset or test, you can use the PowerShell script environment
 **Same script inside the TestUtil HTML report:**
 * ![report result][_example1report] 
 
-Please use PowerShell ISE (%windir%\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe) or PowerGUI (http://www.powergui.org) to develop your scripts. Notepad.exe and running TestUtil after each change is only something for people that like pain.
+Please use *PowerShell ISE* (_%windir%\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe_) or *PowerGUI* (http://www.powergui.org) to develop your scripts. Notepad.exe and running TestUtil after each change is only something for people that like pain.
 
+The script is only required to return a hash table with the key `Data` which will be used as the result. The hash table can also contain `Name` and/or `Text`. What they do is explained later. 
 
->**NOTE:** All examples use `$Result` as the variable name for the values to be returned, but this name is **NOT** required.
+##<a name="resulthashtable"> Result hash table name</a>
+
+All examples use `$Result` as the variable name for the hash table that is returned, but this name is **NOT** required.
 
 ```powershell
 #The variable name you use is not important, just the fields (.Data etc.) are important
@@ -71,18 +74,36 @@ $MyNameIsBond_JamesBond
 
 An asset retrieves information about the environment and display it for the user to review. If data was returned, it can also be retrieved by a test later on. All assets need to be saved to the `\assets` sub folder. 
 
-* Assets can currently only return STRING, BOOL, INT or VERSION in `Data`. Any other data type will be brutally converted to string. 
+**NOTE:** Assets can currently only return STRING, BOOL, INT or VERSION in `Data`. Any other data type will be brutally converted to string. 
 
 Assets support the following states:
 
 * _Does not apply_ (empty `Data` or `Data` contains `n/a`)
 * _Successful_ (`Data` is not empty, `$null` or `n/a`)
+* If there is an error executing the script, _Fatal_ (Crashed) will be used as the result.
 
-If there is an error executing the script, _Fatal_ (Crashed) will be used as the result. 
+Please keep the following in mind when developing your own asset:
+
+* An asset should return a usable value, or nothing at all (_Does not apply_). 
+  * Value found: `$Return.Data = "367.1.2.3"`
+  * Nothing found: `$Return.Data = "n/a"`
+  * **DO NOT** return non informative data.
+     * `$Return.Data = "0.0.0.0"`
+* An asset should be named in a positive manner
+ * `$Return.Name = "IsLaptop"`
+ * `$Return.Data = $true`
+  * **DO NOT** use a negated name as double negation can lead to confusion:
+     * `$Return.Name = "IsNotADesktop"`
+     * `$Return.Data = $true`
+* The name of an asset should make it clear what the assets shows
+ * `$Return.Name = "Graphics Card Type"`
+ * **DO NOT** use a name that is only an acronym
+    * `$Return.Name = "GPU"`
+
+
+
 
 ##<a name="assetexample"> Asset examples </a>
-
-
 
 Return that this asset does not apply to the system by returning an empty string in `Data`.
 ```powershell
