@@ -1,26 +1,3 @@
-Not finished!
-
-I'm still trying to get this done.
-
-***************
-
-**TODO: Write about write-warning**
-
-
-**TODO: Pre-definied variables: $TestUtilEngineVersion, $TestUtilAssets, $TestUtilActive
-
-**	$VerbosePreference  = Continue
-	- Use this for debugging a script within TestUtil
-**
-
-  
-* 
-* Polluted output stream does not make problems
-* write-verbose etc. 
-
-***************
-
-
 ##<a name="general">General</a>
 
 TestUtil is designed for extensibility using PowerShell scripts. At the end, all it does is executing normal PowerShell scripts (_*.ps1_) and presenting the result in a (hopefully) user friendly way.
