@@ -321,7 +321,7 @@ See [Installing Modules](http://msdn.microsoft.com/en-us/library/dd878350%28v=vs
 
 ##<a name="further">Further reading</a>
 
-** Return values and PowerShell streams **
+**Return values and PowerShell streams**
 * [Understanding Streams, Redirection, and Write-Host in PowerShell](http://blogs.technet.com/b/heyscriptingguy/archive/2014/03/30/understanding-streams-redirection-and-write-host-in-powershell.aspx)
 
 * [Effective PowerShell Item 7: Understanding “Output”](http://rkeithhill.wordpress.com/2007/09/16/effective-powershell-item-7-understanding-output/)
@@ -330,11 +330,11 @@ See [Installing Modules](http://msdn.microsoft.com/en-us/library/dd878350%28v=vs
 
 * [about_Return](http://technet.microsoft.com/en-us/library/hh847760.aspx)
 
-** Hash tables **
+**Hash tables**
 
 * [Working with Hash Tables](http://technet.microsoft.com/en-us/library/ee692803.aspx)
 
-** Modules **
+**Modules**
 
 * [Windows PowerShell Modules](http://msdn.microsoft.com/en-us/library/dd878324%28v=vs.85%29.aspx)
 
@@ -342,7 +342,7 @@ See [Installing Modules](http://msdn.microsoft.com/en-us/library/dd878350%28v=vs
 
 * [PowerShell SnapIns vs. Modules](http://blog.codeinside.eu/2013/03/08/powershell-snapins-vs-modules/)
 
-** TestUtil does not support Write-Host ** 
+**TestUtil does not support Write-Host** 
 
 * [Write-Host Considered Harmful](http://www.jsnover.com/blog/2013/12/07/write-host-considered-harmful/)
 
