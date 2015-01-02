@@ -48,10 +48,10 @@ It supports Assets, which collect information about the environment/computer and
 To develop your own asset or test, you can use the PowerShell script environment of your choice as the scripts will run fine outside TestUtil.
 
 Example asset in PowerShell ISE
-![ise_result](images/example1_ise.png)
+![ise result](images/example1_ise.png)
 
 The result inside the HTML report:
-![report_result](images/example1_report.png)
+![report result](images/example1_report.png)
 
 
 
