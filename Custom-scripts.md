@@ -25,7 +25,7 @@ I'm still trying to get this done.
 
 TestUtil is designed for extensibility using PowerShell scripts. At the end, all it does is executing normal PowerShell scripts (_*.ps1_) and presenting the result in a (hopefully) user friendly way.
 
-It supports Assets, which collect information about the environment/computer and Tests, that check if something is as expected or not.
+It supports Assets, which collect information about the environment/computer and Tests, that check if something is as expected or not. Shared code can be stored in standard PowerShell modules. 
 
 To develop your own asset or test, you can use the PowerShell script environment of your choice as the scripts will run fine outside TestUtil.
 
@@ -74,7 +74,7 @@ The first two lines there should contain some data about the author and at least
 #require -version 4.0
 ```
 
-**Set-StrictMode:** Out of the box, PowerShell does enforce coding rules. For example, if you declare a variable `$tempData="important"` but have a typo when trying to use it (`$zempData`), PowerShell will assume that you want to create a new variable named `$zempData`. 
+**Set-StrictMode:** Out of the box, PowerShell does not enforce coding rules. For example, if you declare a variable `$tempData="important"` but have a typo when trying to use it (`$zempData`), PowerShell will assume that you want to create a new variable named `$zempData`. 
 
 This can lead to very hard to find errors. Using `Set-StrictMode -version 2.0` prevents this type of errors. For more details, please see [Set-StrictMode Cmdlet](http://technet.microsoft.com/en-us/library/ff730970.aspx).
 
@@ -83,10 +83,14 @@ This can lead to very hard to find errors. Using `Set-StrictMode -version 2.0` p
 Set-StrictMode -version 2.0
 ```
 
-**$ErrorActionPreference:** 
+**$ErrorActionPreference:** By default, scripts continue to run although an error has happened. This can lead to situations where the result is the exact opposite of what should happen. By using this command a script will be terminated when an error is detected. For more details, please see [How Can I Use $ErrorActionPreference to Control Cmdlet Handling of Errors](http://blogs.technet.com/b/heyscriptingguy/archive/2010/03/08/hey-scripting-guy-march-8-2010.aspx) 
 
+```PowerShell
+#Terminate script on errors 
+$ErrorActionPreference = 'Stop'
+```
 
-Terminate script on errors - http://blogs.technet.com/b/heyscriptingguy/archive/2010/03/08/hey-scripting-guy-march-8-2010.aspx
+Again, none of these commands are necessary and TestUtil does not enforce them either (because of possible side effects); but it is **strongly recommended** to include them in your scripts.
 
 
 ##<a name="resulthashtable"> Result hash table name</a>
