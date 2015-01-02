@@ -325,7 +325,7 @@ This allows you to provide default data when a test isn't required:
 By default, the file name of the script (without _.ps1_) will be used as the name for the test. If you want to change this, return a value for `Name`.
 ```powershell
 #Create the hash table
-$Result = @{Data = ""; Name = "MyTest; Text = "Detailed description"; }
+$Result = @{Data = ""; Name = "MyTest"; Text = "Detailed description"; }
 
 $Result.Data="OK"
 
@@ -347,7 +347,7 @@ $Result
 
 ##<a name="assetvaluesintest">Using asset values within tests</a>
 
- In case you want to start several tests depending of a given configuration, you can of course check this in each test separately. However, you can also create one asset and use the result of this asset using the helper function `Get-TUAssetValue` (from modules `TestUtilHelpers`). 
+ In case you want to start several tests depending of a given configuration, you can of course check this in each test separately. However, you can also create one asset and use the result of this asset using the helper function `Get-TUAssetValue` (from module `TestUtilHelpers`). 
 
 * First, we create an asset that checks for the wanted configuration:
 
@@ -392,7 +392,7 @@ $Result
 
 ##<a name="modules">Modules</a>
 
-Share codes by using modules. 
+* If you find yourself writing the same code over and over again, you can also create a `module`, put that code inside it and copy to the folder `modules`. This way, the custom functions are available directly in all assets or tests. 
 
 * Please note that not all pre-installed modules are available on every platform. For example, the module `NetAdapter` is only available on Windows 8/Server 2012 (or higher) but not on Windows 7 ([Source](http://community.spiceworks.com/topic/408975-get-netadapter-not-available-in-powershell-4-0-on-windows-7)). The scripting guy has a function for [module availability](http://blogs.technet.com/b/heyscriptingguy/archive/2010/07/11/hey-scripting-guy-weekend-scripter-checking-for-module-dependencies-in-windows-powershell.aspx), or you use the lazy way: `(get-module NetAdapter).Count = 0 #not available` 
 
