@@ -133,6 +133,7 @@ Please keep the following in mind when developing your own asset:
  * `$Return.Name = "Graphics Card Type"`
  * **DO NOT** use a name that is only an acronym:
     * `$Return.Name = "GPU"`
+* Please use the [#Best Practise Header] whenever possible
 
 
 
@@ -213,9 +214,64 @@ $Result
 
 
 
-##<a name="tests"> Tests </a>
+##<a name="tests"> Test </a>
 
-Always prefer several small tests over a single (big) test. 
+A test checks if a condition is in a wanted state, or not.  _Condition_ means anything you define, from registry values, software availability, directory existence up to the current state of a network adapter. Anything you can access with PowerShell can be used.
+
+All tests need to be saved to the `\tests` sub folder and can return the following:
+
+Status (Alias) | Meaning
+--- | --- 
+**Major** (Fail) | A major issue was found
+**Minor** | A little irregularity was found
+**Inconclusive** | The test did not find enough data to conclude a result
+**Success** (OK) | The test found no issues
+**Does not apply** (n/a) | The test does not apply 
+
+Please keep the following in mind when developing your own tests:
+
+
+
+##<a name="testcorreclty"> Writing tests correctly</a> 
+
+It is very important to think about the condition you want to check and if the result does really reflect the situation. 
+
+* Imagine a scenario where ACME Corp. uses a software called _TotalSuperApp_. 
+* In order to use it correctly, another software is required to be installed that enhances _TotalSuperApp_: XEnhancements.  
+* _ XEnhancements_ registes itself in the registry value `HKCU\Software\TotalSuperApp\ExtensionDllPath`, so _TotalSuperApp_ is able to use the DLL
+* If the value doesn’t exist, _TotalSuperApp_ is useless for ACME Corp as important functions are missing. 
+
+At first glance, all that is needed is a single test that checks if `HKCU\Software\TotalSuperApp\ExtensionDllPath` exists. But this would leave out three important conditions:
+
+* Although the registry value might exist, it could point to a nonexistent file
+* Even if the registry value exists, _TotalSuperApp_ might not be installed at all
+* _XEnhancements_ might not be installed at all 
+ 
+To check this correctly, a total of three tests are required:
+* _TotalSuperApp_ is installed (return MAJOR if not)
+* _XEnhancements_ is installed (return MAJOR if not)
+* ExtensionDllPath registry value exists and points to an existing file (return MAJOR if not)
+
+If you wonder why this would require three scripts instead of one, here  
+
+
+
+To return a _Does not apply_ state, return the following:
+```powershell
+$Result = @{Data = ""; }
+$Result
+```
+
+You can also use an empty string, `n/a` or `$null` to indicate _Does not apply_.  
+```powershell
+$Result = @{Data = "n/a"; }
+$Result
+```
+
+
+
+
+ 
 
 Result can can be:
 
@@ -227,9 +283,15 @@ Result can can be:
 
 The capitalization (upper or lowercase) for result does not count. `SUCCESS` is handled the same way as `succESS` or `SuCCeSs`.
 
+Always prefer several small tests over a single (big) test.
+
+
+
 ##<a name="modules"> Modules </a>
 
 Share codes by using modules. 
+
+See [Installing Modules](http://msdn.microsoft.com/en-us/library/dd878350%28v=vs.85%29.aspx).
 
 ##<a name="advanced"> Advanced techniques </a>
 
