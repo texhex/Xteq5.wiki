@@ -19,7 +19,7 @@ I'm still trying to get this done.
 ***************
 
 
-##<a name="general"> General </a>
+##<a name="general">General</a>
 
 TestUtil is designed for extensibility using PowerShell scripts. At the end, all it does is executing normal PowerShell scripts (_*.ps1_) and presenting the result in a (hopefully) user friendly way.
 
@@ -38,7 +38,7 @@ Please use *PowerShell ISE* (_%windir%\system32\WindowsPowerShell\v1.0\PowerShel
 The script is only required to return a hash table with the key `Data` which will be used as the result. The hash table can also contain `Name` and/or `Text`. What they do is explained later.
 
 
-##<a name="bestpractices"> Best Practices Header </a>
+##<a name="bestpractices">Best Practices Header</a>
 
 Beside that the script must return a hash table, there is no other requirement for a script to be executed successfully inside TestUtil.
 
@@ -91,7 +91,7 @@ $ErrorActionPreference = 'Stop'
 Again, none of these commands are necessary and TestUtil does not enforce them either (because of possible side effects); but it is **strongly recommended** to include them in your scripts.
 
 
-##<a name="resulthashtable"> Result hash table name</a>
+##<a name="resulthashtable">Result hash table name</a>
 
 All examples use `$Result` as the variable name for the hash table that is returned, but this name is **NOT** required.
 
@@ -104,7 +104,7 @@ $MyNameIsBond_JamesBond
 ```
 
 
-##<a name="asset"> Asset </a>
+##<a name="asset">Asset</a>
 
 An asset retrieves information about the environment (computer, user, software, settings etc.) and display it for the user to review. If data was returned, this data can also be retrieved by a test. All assets need to be saved to the `\assets` sub folder. 
 
@@ -133,12 +133,12 @@ Please keep the following in mind when developing your own asset:
  * `$Return.Name = "Graphics Card Type"`
  * **DO NOT** use a name that is only an acronym:
     * `$Return.Name = "GPU"`
-* Please use the [#Best Practise Header] whenever possible
+* Please use the [[#Best Practise Header]] whenever possible
 
 
 
 
-##<a name="assetexample"> Asset examples </a>
+##<a name="assetexample">Asset examples</a>
 
 Return that this asset does not apply to the system by returning an empty string in `Data`.
 ```powershell
@@ -214,7 +214,7 @@ $Result
 
 
 
-##<a name="tests"> Test </a>
+##<a name="tests">Test</a>
 
 A test checks if a condition is in a wanted state, or not.  _Condition_ means anything you define, from registry values, software availability, directory existence up to the current state of a network adapter. Anything you can access with PowerShell can be used.
 
@@ -232,7 +232,7 @@ Please keep the following in mind when developing your own tests:
 
 
 
-##<a name="testcorreclty"> Writing tests correctly</a> 
+##<a name="testcorreclty">Writing tests correctly</a> 
 
 It is very important to think about the condition you want to check and if the result does really reflect the situation. 
 
@@ -287,13 +287,13 @@ Always prefer several small tests over a single (big) test.
 
 
 
-##<a name="modules"> Modules </a>
+##<a name="modules">Modules</a>
 
 Share codes by using modules. 
 
 See [Installing Modules](http://msdn.microsoft.com/en-us/library/dd878350%28v=vs.85%29.aspx).
 
-##<a name="advanced"> Advanced techniques </a>
+##<a name="advanced">Advanced techniques</a>
 
 * Custome values inside the hash table
 * Polluted output stream does not make problems
