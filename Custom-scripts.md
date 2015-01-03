@@ -321,8 +321,11 @@ This allows you to provide default data when a test isn't required:
        #Value was not found! Return MAJOR
        $Result.Data="Fail"
        
-       #Provide the exact path probed
-       $Result.Text="HKCU:\SOFTWARE\TotalSuperApp\Decoration not found"        
+       #Provide a text for the user 
+       $Result.Text="Registry path TotalSuperApp\Decoration not found!"
+
+       #Provide the exact path in details
+       write-output "Registry path HKCU:\SOFTWARE\TotalSuperApp\Decoration not found"
     }
 
  } else {
