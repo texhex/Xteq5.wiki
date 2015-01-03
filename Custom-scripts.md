@@ -85,7 +85,7 @@ $MyNameIsBond_JamesBond
 
 An asset retrieves information about the environment (computer, user, software, settings etc.) and display it for the user to review. If data was returned, this data can also be retrieved by a test. All assets need to be saved to the `\assets` sub folder. 
 
-**NOTE:** Assets can currently only return STRING, BOOL, INT or VERSION in `Data`. Any other data type will be brutally converted to string. 
+>**NOTE:** Assets can currently only return STRING, BOOL, INT or VERSION in `Data`. Any other data type will be brutally converted to string. 
 
 Assets support the following states:
 
@@ -110,6 +110,11 @@ Please keep the following in mind when developing your own asset:
  * `$Return.Name = "Graphics Card Type"`
  * **DO NOT** use a name that is only an acronym:
     * `$Return.Name = "GPU"`
+* The filename of your asset should be descriptive  
+ * `ACME GraphicsCard_Type.ps1`
+ * `IsLaptop.ps1`
+ * **DO NOT** use a filename that starts with **_** (underscore)
+    * `_Wrong Free Memory.ps1`   
 * Please use the <a href="#best-practices-header">Best Practices Header</a> whenever possible
 
 
@@ -217,7 +222,12 @@ Please keep the following in mind when developing your own tests:
      * `$Return.Name = "MSOv14 found"`
 * If your test checks a list, stop the test as soon as you find one incorrect item:
   * For example, a test that checks the environment variable `%PATH%` for non-existing paths, should stop as soon as an non-existing path is found
- * **DO NOT** try to include all incorrect items as this is confusing for the user 
+ * **DO NOT** try to include all incorrect items as this is confusing for the user
+* The filename of your test should be descriptive  
+ * `ACME TotalSuperApp Installed.ps1`
+ * `Office 2010 SP1 Installed.ps1`
+ * **DO NOT** use a filename that starts with **_** (underscore)
+    * `_Enough C Space.ps1`    
 * Please use the <a href="#best-practices-header">Best Practices Header</a> whenever possible
 
 
@@ -280,7 +290,7 @@ $Result = @{Data = "Inconclusive"; }
 $Result
 ```
  
-**NOTE:** The capitalization (upper or lowercase) for any of these result does not count. `SUCCESS` is handled the same way as `succESS` or `SuCCeSs`.
+>**NOTE:** The capitalization (upper or lowercase) for any of these result does not count. `SUCCESS` is handled the same way as `succESS` or `SuCCeSs`.
 
 If you want to provide a detailed description what the test is good for, return a value for `Text`.
 
@@ -349,7 +359,7 @@ $Result
 
  In case you want to start several tests depending of a given configuration, you can of course check this in each test separately. However, you can also create one asset and use the result of this asset using the helper function `Get-TUAssetValue` (from module `TestUtilHelpers`). 
 
-* First, we create an asset that checks for the wanted configuration:
+* First, create an asset that retrieves the data:
 
 ```powershell
 #set to DoesNotApply by default
@@ -370,7 +380,8 @@ $Result
 #Default is MAJOR because we expect TotalSuperApp to be installed
 $Result = @{ Data = "Major"; Text= "Is TotalSuperApp installed"}  
 
-#returns $false if TotalSuperApp_Installed asset can not be found
+#Retrieve the value from asset TotalSuperApp_Installed 
+#Define $false as the default value if this asset is not available or did not return anything 
 $valueasset = Get-TUAssetValue " TotalSuperApp_Installed" $false
   
 if ($valueasset -eq $true) {    
@@ -387,7 +398,7 @@ if ($valueasset -eq $true) {
 $Result 
 ```
 
-* `Get-TUAssetValue` uses the variable `$TestUtilAssets` which contains the values of all assets that were executed successful. It does not contain entries for assets that did not apply or where script errors were found.
+* `Get-TUAssetValue` uses the variable `$TestUtilAssets` (hash table) which contains the values of all assets that were executed successful. It does not contain entries for assets that did not apply or where script errors were found.
 
 
 ##<a name="modules">Modules</a>
@@ -397,9 +408,11 @@ $Result
 * Please note that not all pre-installed modules are available on every platform. For example, the module `NetAdapter` is only available on Windows 8/Server 2012 (or higher) but not on Windows 7 ([Source](http://community.spiceworks.com/topic/408975-get-netadapter-not-available-in-powershell-4-0-on-windows-7)). The scripting guy has a function for [module availability](http://blogs.technet.com/b/heyscriptingguy/archive/2010/07/11/hey-scripting-guy-weekend-scripter-checking-for-module-dependencies-in-windows-powershell.aspx), or you use the lazy way: `(get-module NetAdapter).Count = 0 #not available` 
 
 
-##<a name="advanced">Additional notes</a>
+##<a name="psvars">Variables</a>
 
-* When TestUtil is executed, additonal variables are available. `$TestUtilEngineVersion` contains the binary version of TestUtil. Here's an example for an asset:
+When TestUtil is executed, additonal variables are available.
+
+* `$TestUtilEngineVersion` contains the binary version of TestUtil. Here's an example for an asset:
  
 ```powershell
 $Result = @{Name = "TestUtilEngine_Version"; Data = ""; Text = "Version of TestUtil used"}
@@ -407,7 +420,7 @@ $Result.Data=$TestUtilEngineVersion
 $Result
 ```
 
-* The variable `$TestUtilActive` always contains `$true` and can be used to detect if the script is executed by TestUtil: 
+* The variable `$TestUtilActive` always contains `$true` and can be used to detect if the script is executed by TestUtil:
 
 ```powershell
 $Result = @{Name = "ExecutedFromTestUtil"; Data = ""; Text = "Is this script executed with TestUtil or not"}
@@ -435,6 +448,9 @@ if (Test-TUActive) {
 }
 ```
 
+##<a name="advanced">Additional notes</a>
+
+
 * If, for whatever reason, you want to add additional fields to the hash table, you can. TestUtil ignores any fields it does not know:
 
 ```powershell
@@ -449,7 +465,11 @@ $result.___FirstField ="First!"
 $result
 ```
 
-* In case you wish to return additional data (if there is some problem without your script in TestUtil), you can use `write-warning "my text"`. TestUtil will display this additional text when you click on your script (asset or test) within the HTML report.  You can also use `write-verbose` or `write-debug`, but please remember that these commands require chaning `$VerbosePreference` or `$DebugPreference` before.
+* In case you wish to return additional data (if there is some problem without your script in TestUtil), you can use the cmdlet `write-warning`:
+```powershell
+write-warning "something did not work!". 
+```
+* TestUtil will display this additional text when you click on your script (asset or test) within the HTML report.  You can also use `write-verbose` or `write-debug`, but please remember that these cmdlets require changing `$VerbosePreference` or `$DebugPreference` before.
 
 
 ##<a name="further">Further reading</a>
