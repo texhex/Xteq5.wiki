@@ -490,7 +490,7 @@ However, this also means that if your script is executed using a 32 bit process 
 
 TestUtil tries its best to avoid this situation and always starts the version that matches the bitness of the Windows used, but this does not stop any user from manually launching `TestUtil.exe` from the `\32bit` folder on a 64 bit version of Windows.
 
-The module `TestUtilHelpers` contains the cmdlet `Test-TUWoW` which will return `$true` if your script (aka the host process) is affected by WoW64. A default test is also included. 
+The module `TestUtilHelpers` contains the cmdlet `Test-TUWoW` which will return `$true` if your script (aka the host process) is affected by WoW64.  
 
 
 More details about WoW:
@@ -500,7 +500,7 @@ More details about WoW:
 * [32-bit and 64-bit Application Data in the Registry](http://msdn.microsoft.com/en-us/library/ms724072.aspx)
 * [Accessing 64 bit registry from 32 bit application](http://stackoverflow.com/a/10533865/612954)
 
-
+>**NOTE:** TestUtil contains a test (_Executed as native process.ps1_) that fails if WoW64 is active. 
 
 ##<a name="further">Further reading</a>
 
