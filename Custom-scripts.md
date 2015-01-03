@@ -465,11 +465,22 @@ $result.___FirstField ="First!"
 $result
 ```
 
-* In case you wish to return additional data (if there is some problem without your script in TestUtil), you can use the cmdlet `write-warning`:
+* In case you wish to return additional data, you can simply add a string to the output of your script. TestUtil will display this additional text when you click on your script (asset or test) within the HTML report.  
+
+```powershell
+write-output "This is some data"
+write-output "Using variables is possible. Free space in MB $freespace"
+
+#write-output is not required so you can just write 
+"This is some data"
+"Using variables is possible. Free space in MB $freespace"
+```
+
+* You can also use `write-warning` to generate a warning message:
 ```powershell
 write-warning "something did not work!". 
 ```
-* TestUtil will display this additional text when you click on your script (asset or test) within the HTML report.  You can also use `write-verbose` or `write-debug`, but please remember that these cmdlets require changing `$VerbosePreference` or `$DebugPreference` before.
+* The cmdlets `write-verbose` or `write-debug` can also be used, but please remember that these require changing `$VerbosePreference` or `$DebugPreference` before.
 
 ##<a name="wow64">WoW64 woes</a>
 
