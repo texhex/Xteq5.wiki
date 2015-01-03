@@ -220,14 +220,14 @@ Please keep the following in mind when developing your own tests:
  * `$Return.Name = "Office 2010 Installed"`
  * **DO NOT** use a name that is only understandable by insiders
      * `$Return.Name = "MSOv14 found"`
-* If your test checks a list, stop the test as soon as you find one incorrect item:
-  * For example, a test that checks the environment variable `%PATH%` for non-existing paths, should stop as soon as an non-existing path is found
- * **DO NOT** try to include all incorrect items as this is confusing for the user
 * The filename of your test should be descriptive  
  * `ACME TotalSuperApp Installed.ps1`
  * `Office 2010 SP1 Installed.ps1`
  * **DO NOT** use a filename that starts with **_** (underscore)
     * `_Enough C Space.ps1`    
+* If your test checks a list, stop the test as soon as you find one incorrect item:
+  * For example, a test that checks the environment variable `%PATH%` for non-existing paths, should stop as soon as an non-existing path is found
+ * **DO NOT** try to include all incorrect items as this is confusing for the user
 * Please use the <a href="#best-practices-header">Best Practices Header</a> whenever possible
 
 
@@ -237,7 +237,7 @@ Please keep the following in mind when developing your own tests:
 It is very important to think about the condition you want to check and if the result does really reflect the situation. 
 
 * Imagine a scenario where ACME Corp. uses a software called _TotalSuperApp_. 
-* In order to use it correctly, another software is required to be installed that enhances _TotalSuperApp_: XEnhancements.  
+* In order to use it correctly, _XEnhancements_ is required to be installed that enhances _TotalSuperApp_: .  
 * _XEnhancements_ registes itself in the registry value `HKCU\Software\TotalSuperApp\ExtensionDllPath`, so _TotalSuperApp_ is able to use the DLL
 * If the value doesn’t exist, _TotalSuperApp_ is useless for ACME Corp as important functions are missing. 
 
