@@ -355,7 +355,7 @@ $Result.Text="Just an example"
 $Result
 ```
 
-##<a name="assetvaluesintest">Using asset values within tests</a>
+##<a name="assetvaluesintest">Using asset values from tests</a>
 
  In case you want to start several tests depending of a given configuration, you can of course check this in each test separately. However, you can also create one asset and use the result of this asset using the helper function `Get-TUAssetValue` (from module `TestUtilHelpers`). 
 
@@ -471,16 +471,32 @@ write-warning "something did not work!".
 ```
 * TestUtil will display this additional text when you click on your script (asset or test) within the HTML report.  You can also use `write-verbose` or `write-debug`, but please remember that these cmdlets require changing `$VerbosePreference` or `$DebugPreference` before.
 
+##<a name="wow64">WoW64 woes</a>
+
+When using a 64 bit version of Windows, 32 bit programs will be partially virtualized with a subsystem called **WoW64** (**W**indows 32-bit **o**n **W**indows **64**-bit). This is done to avoid that 32 bit applications change files or registry values that are reserved for 64 bit applications.
+
+However, this also means that if your script is executed using a 32 bit process (PowerShell Console or TestUtil), you script can **not** access anything that is 64 bit related.
+
+TestUtil tries its best to avoid this situation and always start the version that matches the bitness of the Windows version, but this does not stop any user from manually launching `TestUtil.exe` from the `\32bit` folder on a 64 bit version of Windows.
+
+The module `TestUtilHelpers` contains the cmdlet `Test-TUWoW’ which will return $true if your script (aka the host process) is affected by WoW64. A default test is also included. 
+
+
+More details about WoW:
+* [Wikipedia on WOW64](http://en.wikipedia.org/wiki/WoW64)
+* [Registry Keys Affected by WOW64]( http://msdn.microsoft.com/en-us/library/aa384253%28v=vs.85%29.aspx)
+* [File System Redirector](http://msdn.microsoft.com/en-us/library/windows/desktop/aa384187%28v=vs.85%29.aspx)
+* [32-bit and 64-bit Application Data in the Registry](http://msdn.microsoft.com/en-us/library/ms724072.aspx)
+* [Accessing 64 bit registry from 32 bit application](http://stackoverflow.com/a/10533865/612954)
+
+
 
 ##<a name="further">Further reading</a>
 
 **Return values and PowerShell streams**
 * [Understanding Streams, Redirection, and Write-Host in PowerShell](http://blogs.technet.com/b/heyscriptingguy/archive/2014/03/30/understanding-streams-redirection-and-write-host-in-powershell.aspx)
-
 * [Effective PowerShell Item 7: Understanding “Output”](http://rkeithhill.wordpress.com/2007/09/16/effective-powershell-item-7-understanding-output/)
-
 * [Suppressing return values in PowerShell functions](http://blogs.msdn.com/b/powershell/archive/2006/07/31/suppressing-return-values-in-powershell-functions.aspx)
-
 * [about_Return](http://technet.microsoft.com/en-us/library/hh847760.aspx)
 
 **Hash tables**
@@ -490,17 +506,13 @@ write-warning "something did not work!".
 **Modules**
 
 * [Windows PowerShell Modules](http://msdn.microsoft.com/en-us/library/dd878324%28v=vs.85%29.aspx)
-
 * [Installing Modules](http://msdn.microsoft.com/en-us/library/dd878350%28v=vs.85%29.aspx)
-
 * [How to Create PowerShell Script Modules and Module Manifests](http://mikefrobbins.com/2013/07/04/how-to-create-powershell-script-modules-and-module-manifests/)
-
 * [PowerShell SnapIns vs. Modules](http://blog.codeinside.eu/2013/03/08/powershell-snapins-vs-modules/)
 
 **TestUtil does not support Write-Host** 
 
 * [Write-Host Considered Harmful](http://www.jsnover.com/blog/2013/12/07/write-host-considered-harmful/)
-
 * [Stop using write-host](http://powershell.com/cs/blogs/donjones/archive/2012/04/06/2012-scripting-games-commentary-stop-using-write-host.aspx)
 
 
