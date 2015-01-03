@@ -477,7 +477,7 @@ When using a 64 bit version of Windows, 32 bit programs will be partially virtua
 
 However, this also means that if your script is executed using a 32 bit process (PowerShell Console or TestUtil), you script can **not** access anything that is 64 bit related.
 
-TestUtil tries its best to avoid this situation and always start the version that matches the bitness of the Windows version, but this does not stop any user from manually launching `TestUtil.exe` from the `\32bit` folder on a 64 bit version of Windows.
+TestUtil tries its best to avoid this situation and always starts the version that matches the bitness of the Windows used, but this does not stop any user from manually launching `TestUtil.exe` from the `\32bit` folder on a 64 bit version of Windows.
 
 The module `TestUtilHelpers` contains the cmdlet `Test-TUWoW’ which will return $true if your script (aka the host process) is affected by WoW64. A default test is also included. 
 
