@@ -30,7 +30,7 @@
         </TestUtilGUI.Properties.Settings>
     </applicationSettings>
 ```
-**IMPORTANT:** This must be done two times, because TestUtil contains a x86 (folder `32bit`) and a x64 (folder `64bit`) executable.
+>**IMPORTANT:** This must be done two times, because TestUtil contains a x86 (folder `32bit`) and a x64 (folder `64bit`) executable.
 
 * Start `TestUtilLauncher.exe` and see if it works. When these entries are in place, the user cannot change the folder and a message is displayed. 
 
