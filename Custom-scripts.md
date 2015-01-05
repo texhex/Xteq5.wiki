@@ -113,8 +113,8 @@ Please keep the following in mind when developing your own asset:
 * The filename of your asset should be descriptive  
  * `ACME GraphicsCard_Type.ps1`
  * `IsLaptop.ps1`
- * **DO NOT** use a filename that starts with **_** (underscore)
-    * `_Wrong Free Memory.ps1`   
+ * **DO NOT** use a filename that starts with **-** (minus)
+    * `-Wrong Free Memory.ps1`   
 * Please use the <a href="#best-practices-header">Best Practices Header</a> whenever possible
 
 
@@ -223,8 +223,8 @@ Please keep the following in mind when developing your own tests:
 * The filename of your test should be descriptive  
  * `ACME TotalSuperApp Installed.ps1`
  * `Office 2010 SP1 Installed.ps1`
- * **DO NOT** use a filename that starts with **_** (underscore)
-    * `_Enough C Space.ps1`    
+ * **DO NOT** use a filename that starts with **-** (minus)
+    * `-Enough C Space.ps1`    
 * If your test checks a list, stop the test as soon as you find one incorrect item:
   * For example, a test that checks the environment variable `%PATH%` for non-existing paths, should stop as soon as an non-existing path is found
  * **DO NOT** try to include all incorrect items as this is confusing for the user
