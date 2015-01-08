@@ -2,9 +2,9 @@
 
 [[Wiki Home|Home]]
 
-[Downloads](https://github.com/texhex/xteq5/releases)
+[Downloads](https://github.com/texhex/Xteq5/releases)
 
-[License](https://github.com/texhex/xteq5/blob/master/license/LICENSE.txt)
+[License](https://github.com/texhex/Xteq5/blob/master/licenses/LICENSE.txt)
 
 [[Custom scripts]]
 
