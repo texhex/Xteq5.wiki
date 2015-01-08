@@ -107,7 +107,7 @@ View the image in the master branch, select image info in your browser, then cop
 
 Example Logo from _\images\ folder
 
-![A logo](https://raw.githubusercontent.com/texhex/testutil/master/images/testutil_small.png)
+![A logo](https://raw.githubusercontent.com/texhex/Xteq5/master/images/Xteq5_Small.png)
 
 Works also with ref style image links
 
@@ -115,7 +115,7 @@ Works also with ref style image links
 
 
 ## Image for readme.md given that a folder _images_ exist
-![A logo](images/testutil_big.png)
+![A logo](images/Xteq5_Big.png)
 
 ## Referenced image for readme.md given that a folder _images_ exist
 ![A logo ref][_logo]
@@ -127,8 +127,8 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 http://nerdwin15.com/2013/08/adding-images-to-github-wiki-repo/
 
 
-[_logo_full_url]: https://raw.githubusercontent.com/texhex/testutil/master/images/testutil_small.png
-[_logo]:images/testutil_small.png
+[_logo_full_url]: https://raw.githubusercontent.com/texhex/Xteq5/master/images/Xteq5_Small.png
+[_logo]:images/Xteq5_Small.png
 [direct-ref-image]: https://my.site.com/image.jpg
 
 

@@ -17,9 +17,9 @@ At C:\dev\Xteq5\tests\Test1_Test_651 Using Helpers #1.ps1:15 char:5
 
 During installation you can select to include additonal modules that will be copied to `"%HOMEPATH%\Documents\WindowsPowerShell\Modules"`. 
 
-If you recieve this error during script development, simply run `Xteq5Setup.exe` again and select the otion.
+If you recieve this error during script development, simply run `Xteq5Setup.exe` again and activate the option.
 
-Or you can copy the folder `Xteq5Helpers` from `%ProgramData%\Xteq5\modules` to the above noted path in `%HOMEPATH%`. 
+You can also copy the folder `Xteq5Helpers` from `%ProgramData%\Xteq5\modules` to the above noted path in `%HOMEPATH%`. 
 
 More information about module locations can be found on MSDN: 
 
