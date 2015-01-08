@@ -1,23 +1,23 @@
-TestUtil is designed for extensibility using PowerShell scripts. At the end, all it does is executing normal PowerShell scripts (_*.ps1_) and presenting the result in a (hopefully) user friendly way.
+Xteq5 is designed for extensibility using PowerShell scripts. At the end, all it does is executing normal PowerShell scripts (_*.ps1_) and presenting the result in a (hopefully) user friendly way.
 
 It supports Assets, which collect information about the environment/computer and Tests, that check if something is as expected or not. Shared code can be stored in standard PowerShell modules. 
 
-To develop your own asset or test, you can use the PowerShell script environment of your choice as the scripts will run fine outside TestUtil.
+To develop your own asset or test, you can use the PowerShell script environment of your choice as the scripts will run fine outside Xteq5.
 
 **Asset executed using PowerShell ISE:**
 * ![ise result][_example1ise] 
 
-**Same script inside the TestUtil HTML report:**
+**Same script inside the Xteq5 HTML report:**
 * ![report result][_example1report] 
 
-Please use *PowerShell ISE* (_%windir%\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe_) or *PowerGUI* (http://www.powergui.org) to develop your scripts. Notepad.exe and running TestUtil after each change is only something for people that like pain.
+Please use *PowerShell ISE* (_%windir%\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe_) or *PowerGUI* (http://www.powergui.org) to develop your scripts. Notepad.exe and running Xteq5 after each change is only something for people that like pain.
 
 The script is only required to return a hash table with the key `Data` which will be used as the result. The hash table can also contain `Name` and/or `Text`. What they do is explained later.
 
 
 ##<a name="bestpractices">Best Practices Header</a>
 
-Beside that the script must return a hash table, there is no other requirement for a script to be executed successfully inside TestUtil.
+Beside that the script must return a hash table, there is no other requirement for a script to be executed successfully inside Xteq5.
 
 However, it is recommended that you add this header to your script as it makes things a lot easier:
 
@@ -65,7 +65,7 @@ Set-StrictMode -version 2.0
 $ErrorActionPreference = 'Stop'
 ```
 
-Again, none of these commands are necessary and TestUtil does not enforce them either (because of possible side effects); but it is **strongly recommended** to include them in your scripts.
+Again, none of these commands are necessary and Xteq5 does not enforce them either (because of possible side effects); but it is **strongly recommended** to include them in your scripts.
 
 
 ##<a name="resulthashtable">Result hash table name</a>
@@ -300,7 +300,7 @@ $Result = @{Data = "n/a"; Text = "Some explanation"; }
 $Result
 ```
 
-If your script reports either `Major`, `Minor` or `Inconclusive`, TestUtil will "promote" the value of `Text` to a description what went wrong, because the original text (What the test checks) isn't that important any more.
+If your script reports either `Major`, `Minor` or `Inconclusive`, Xteq5 will "promote" the value of `Text` to a description what went wrong, because the original text (What the test checks) isn't that important any more.
 
 ```powershell
 $Result = @{Data = "Major"; Text = "Detailed description why MAJOR is reported"; }
@@ -360,7 +360,7 @@ $Result
 
 ##<a name="assetvaluesintest">Using asset values from tests</a>
 
- In case you want to start several tests depending of a given configuration, you can of course check this in each test separately. However, you can also create one asset and use the result of this asset using the helper function `Get-TUAssetValue` (from module `TestUtilHelpers`). 
+ In case you want to start several tests depending of a given configuration, you can of course check this in each test separately. However, you can also create one asset and use the result of this asset using the helper function `Get-XQAssetValue` (from module `Xteq5Helpers`). 
 
 * First, create an asset that retrieves the data:
 
@@ -385,14 +385,14 @@ $Result = @{ Data = "Major"; Text= "Is TotalSuperApp installed"}
 
 #Retrieve the value from asset TotalSuperApp_Installed 
 #Define $false as the default value if this asset is not available or did not return anything 
-$valueasset = Get-TUAssetValue " TotalSuperApp_Installed" $false
+$valueasset = Get-XQAssetValue " TotalSuperApp_Installed" $false
   
 if ($valueasset -eq $true) {    
     $Result.Data="OK"; 
     #TotalSuperApp_Installed reported $true
 } else {  
     #Either the asset TotalSuperApp_Installed didn’t find the software,
-    #or we are running outside tesutil
+    #or we are running outside Xteq5
     
     $Result.Data="Major" #that we set this again is just for illustration
     $Result.Text="TotalSuperApp is not installed"
@@ -401,7 +401,7 @@ if ($valueasset -eq $true) {
 $Result 
 ```
 
-* `Get-TUAssetValue` uses the variable `$TestUtilAssets` (hash table) which contains the values of all assets that were executed successful. It does not contain entries for assets that did not apply or where script errors were found.
+* `Get-TUAssetValue` uses the variable `$Xteq5Assets` (a hash table) which contains the values of all assets that were executed successful. It does not contain entries for assets that did not apply or where script errors were found.
 
 
 ##<a name="modules">Modules</a>
@@ -421,62 +421,62 @@ if (Test-MPXModuleAvailable "NetAdapter") {
 
 ##<a name="psvars">Variables</a>
 
-When TestUtil is executed, additonal variables are available.
+When Xteq5 is executed, additonal variables are available.
 
-* `$TestUtilEngineVersion` contains the binary version of TestUtil. Here's an example for an asset:
+* `$Xteq5EngineVersion` contains the binary version of Xteq5. Here's an example for an asset:
  
 ```powershell
-$Result = @{Name = "TestUtilEngine_Version"; Data = ""; Text = "Version of TestUtil used"}
-$Result.Data=$TestUtilEngineVersion
+$Result = @{Name = "Xteq5Engine_Version"; Data = ""; Text = "Version of Xteq5 used"}
+$Result.Data=$Xteq5EngineVersion
 $Result
 ```
 
-* The variable `$TestUtilActive` always contains `$true` and can be used to detect if the script is executed by TestUtil:
+* The variable `$Xteq5Active` always contains `$true` and can be used to detect if the script is executed by Xteq5:
 
 ```powershell
-$Result = @{Name = "ExecutedFromTestUtil"; Data = ""; Text = "Is this script executed with TestUtil or not"}
+$Result = @{Name = "ExecutedFromXteq5"; Data = ""; Text = "Is this script executed with Xteq5 or not"}
 
-if (test-path variable:TestUtilActive) {
-   #Executed within TestUtil
-   $Result.Data="Running in TestUtil"
+if (test-path variable:Xteq5Active) {
+   #Executed within Xteq5
+   $Result.Data="Running in Xteq5"
  } else {
-   #Not running within TestUtil
-   $Result.Data= "TestUtil is nowhere to be seen"
+   #Not running within Xteq5
+   $Result.Data= "Xteq5 is nowhere to be seen"
 }
 
 $Result
 ```
 
-* The module `TestUtilHelpers` is automatically installed with TestUtil and contains a function `Test-TUActive` that makes this test a little bit easier. 
+* The module `Xteq5Helpers` is automatically installed with Xteq5 and contains a function `Test-XQActive` that makes this test a little bit easier. 
 
 ```powershell
-if (Test-TUActive) {    
-   #Executed within TestUtil
-   $Result.Data="Running in TestUtil"
+if (Test-XQActive) {    
+   #Executed within Xteq5
+   $Result.Data="Running in Xteq5"
 } else {
-   #Not running within TestUtil
-   $Result.Data= "TestUtil is nowhere to be seen"
+   #Not running within Xteq5
+   $Result.Data= "Xteq5 is nowhere to be seen"
 }
 ```
 
 ##<a name="advanced">Additional notes</a>
 
 
-* If, for whatever reason, you want to add additional fields to the hash table, you can. TestUtil ignores any fields it does not know:
+* If, for whatever reason, you want to add additional fields to the hash table, you can. Xteq5 ignores any fields it does not know:
 
 ```powershell
-$result = @{Data = "Data read by TestUtil"; Text = "Description"}
+$result = @{Data = "Data read by Xteq5"; Text = "Description"}
 
 #Now add some fields to this hashtable
 $result.MyAdditonalField1 = "Some data"
 $result.VersionOfPSObject = [PSObject].Assembly.GetName().Version
 $result.___FirstField ="First!"
 
-#TestUtil will ignores the additional fields
+#Xteq5 will ignores the additional fields
 $result
 ```
 
-* In case you wish to return additional data, you can simply add a string to the output of your script. TestUtil will display this additional text when you click on your script (asset or test) within the HTML report.  
+* In case you wish to return additional data, you can simply add a string to the output of your script. Xteq5 will display this additional text when you click on your script (asset or test) within the HTML report.  
 
 ```powershell
 write-output "This is some data"
@@ -497,9 +497,9 @@ write-warning "something did not work!".
 
 When using a 64 bit version of Windows, 32 bit programs will be partially virtualized with a subsystem called **WoW64** (**W**indows 32-bit **o**n **W**indows **64**-bit). This is done to avoid that 32 bit applications change files or registry values that are reserved for 64 bit applications.
 
-However, this also means that if your script is executed using a 32 bit process (PowerShell Console or TestUtil), you script can **not** access anything that is 64 bit related.
+However, this also means that if your script is executed using a 32 bit process (PowerShell Console or Xteq5), you script can **not** access anything that is 64 bit related.
 
-TestUtil tries its best to avoid this situation and always starts the version that matches the bitness of the Windows used, but this does not stop any user from manually launching `TestUtil.exe` from the `\32bit` folder on a 64 bit version of Windows.
+Xteq5 tries its best to avoid this situation and always starts the version that matches the bitness of the Windows used, but this does not stop any user from manually launching `Xteq5.exe` from the `\32bit` folder on a 64 bit version of Windows.
 
 The module `MPXModule` contains the cmdlet `Test-MPXWoW` which will return `$true` if your script (aka the host process) is affected by WoW64.  
 
@@ -511,7 +511,7 @@ More details about WoW:
 * [32-bit and 64-bit Application Data in the Registry](http://msdn.microsoft.com/en-us/library/ms724072.aspx)
 * [Accessing 64 bit registry from 32 bit application](http://stackoverflow.com/a/10533865/612954)
 
->**NOTE:** TestUtil contains a test (_-Executed as native process.ps1_) that fails if WoW64 is active. 
+>**NOTE:** Xteq5 contains a test (_-Executed as native process.ps1_) that fails if WoW64 is active. 
 
 ##<a name="further">Further reading</a>
 
@@ -532,7 +532,7 @@ More details about WoW:
 * [How to Create PowerShell Script Modules and Module Manifests](http://mikefrobbins.com/2013/07/04/how-to-create-powershell-script-modules-and-module-manifests/)
 * [PowerShell SnapIns vs. Modules](http://blog.codeinside.eu/2013/03/08/powershell-snapins-vs-modules/)
 
-**TestUtil does not support Write-Host** 
+**Xteq5 does not support Write-Host** 
 
 * [Write-Host Considered Harmful](http://www.jsnover.com/blog/2013/12/07/write-host-considered-harmful/)
 * [Stop using write-host](http://powershell.com/cs/blogs/donjones/archive/2012/04/06/2012-scripting-games-commentary-stop-using-write-host.aspx)
@@ -540,8 +540,8 @@ More details about WoW:
 
 
 
-[_example1ise]:https://raw.githubusercontent.com/texhex/testutil/master/images/example1_ise.png
-[_example1report]:https://raw.githubusercontent.com/texhex/testutil/master/images/example1_report.png
+[_example1ise]:https://raw.githubusercontent.com/texhex/Xteq5/master/images/example1_ise.png
+[_example1report]:https://raw.githubusercontent.com/texhex/Xteq5/master/images/example1_report.png
 
 
 

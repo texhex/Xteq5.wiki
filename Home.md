@@ -2,7 +2,7 @@ Welcome to the **Xteq5** wiki!
 
 ---
 
-* To download TestUtil, please go to [Releases][_releases].
+* To download Xteq5, please go to [Releases][_releases].
 
 * System requirements are documented in [README.md][_readme_requirements].
 
