@@ -1,5 +1,6 @@
-Welcome to the **TestUtil** wiki!
+Welcome to the **Xteq5** wiki!
 
+---
 
 * To download TestUtil, please go to [Releases][_releases].
 
