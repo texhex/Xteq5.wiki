@@ -2,9 +2,9 @@
 
 [[Wiki Home|Home]]
 
-[Downloads](https://github.com/texhex/testutil/releases)
+[Downloads](https://github.com/texhex/Xteq5/releases)
 
-[License](https://github.com/texhex/testutil/blob/master/license/LICENSE.txt)
+[License](https://github.com/texhex/Xteq5/blob/master/license/LICENSE.txt)
 
 [[Custom scripts]]
 
@@ -12,4 +12,4 @@
 
 [[Design notes]]
 
-[Repository](https://github.com/texhex/testutil/)
+[Repository](https://github.com/texhex/Xteq5/)
