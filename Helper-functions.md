@@ -1,22 +1,25 @@
-In order to use the helper functions for PowerShell (**Test-TUActive** and **Get-TUAssetValue**), the module **TestUtilHelpers.psm1** must be available.
+
+In order to use the helper functions (_Test-XQActive_ and _Get-XQAssetValue_) **outside of Xteq5**, the module **Xteq5Helpers.psm1** must be available.
 
 If this module is not found, you receive an error message like this:
 
 ```PowerShell
-Test-TUActive : The term 'Test-TUActive' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the 
+Test-XQActive : The term 'Test-XQActive' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the 
 name, or if a path was included, verify that the path is correct and try again.
-At C:\dev\TestUtil\tests\Test1_Test_651 Using Helpers #1.ps1:15 char:5
-+ if (Test-TUActive) {
+At C:\dev\Xteq5\tests\Test1_Test_651 Using Helpers #1.ps1:15 char:5
++ if (Test-XQActive) {
 +     ~~~~~~~~~~~~~
-    + CategoryInfo          : ObjectNotFound: (Test-TUActive:String) [], ParentContainsErrorRecordException
+    + CategoryInfo          : ObjectNotFound: (Test-XQActive:String) [], ParentContainsErrorRecordException
     + FullyQualifiedErrorId : CommandNotFoundException
 ```
 
 ***
 
-This module is included with the installation and stored in `"%PROGRAMDATA%\TestUtil\modules"`. During installation, this file is also copied to the modules path of the current user: `"%HOMEPATH%\Documents\WindowsPowerShell\Modules"` to make the functions available for all PowerShell sessions.
+During installation you can select to include additonal modules that will be copied to `"%HOMEPATH%\Documents\WindowsPowerShell\Modules"`. 
 
-You can solve this error by either running the installation again or copying the folder `TestUtilHelpers` from `%ProgramData%` to the above noted path in `%HOMEPATH%`. 
+If you recieve this error during script development, simply run `Xteq5Setup.exe` again and select the otion.
+
+Or you can copy the folder `Xteq5Helpers` from `%ProgramData%\Xteq5\modules` to the above noted path in `%HOMEPATH%`. 
 
 More information about module locations can be found on MSDN: 
 
