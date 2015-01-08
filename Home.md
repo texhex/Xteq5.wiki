@@ -7,17 +7,18 @@ Welcome to the **TestUtil** wiki!
 
 * For silent install instructions (or to use it from a network path), see [[Setup customization]]
 
-* For a description how to create your own assets and tests, see [[Custom scripts]]
-
 * Want to contribute? Awesome! Please see [Contribute][_readme_contribute]
+---
+
+* For a description how to create your own assets and tests, see [[Custom scripts]]
 
 * To learn about some of the design decisions, see [[Design notes]]
 
-* If you get errors about _Test-TUActive_ or _Get-TUAssetValue_, see [[Helper functions]]
+---
 
+* If you get errors about _Test-XQActive_ or _Get-XQAssetValue_, please see [[Helper functions]]
 
-
-
+----
 
 
 
