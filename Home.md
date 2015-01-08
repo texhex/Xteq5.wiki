@@ -8,6 +8,7 @@ Welcome to the **TestUtil** wiki!
 * For silent install instructions (or to use it from a network path), see [[Setup customization]]
 
 * Want to contribute? Awesome! Please see [Contribute][_readme_contribute]
+
 ---
 
 * For a description how to create your own assets and tests, see [[Custom scripts]]
