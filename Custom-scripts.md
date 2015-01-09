@@ -30,13 +30,13 @@ $Result = @{Data = ""}
 Write-Output $Result
 ```
 
-When `HKLM\SOFTWARE\TotalSuperApp` exists, OK is returned so everything is fine (OK). If the registrry path does not exist, the test fails (FAIL). 
+When `HKLM\SOFTWARE\TotalSuperApp` exists, OK is returned so everything is fine. If the registrry path does not exist, the test fails (FAIL). 
 
 > **IMPORTANT:** This code is missing a lot of details and is only for illustration. DO NOT use it as a template. 
 
 Instead of trying to remember every issue you might have solved already, you simply create a test to check for this single issue. When another PC is reporting a problem, simply run Xteq5 and all tests will be executed in a few seconds. The report then informs you what is wrong.
 
-If you do this for each major issue you detect, you will have built a library of tests that are executed in seconds and save you hours of manually debugging. This is also useful since some issues interact with each other, so running Xteq5 on a machine with a complete new issue might reveal something that helps you to identify the new issue faster.
+If you do this for each major issue you detect, you will have built a library of tests that are executed in seconds and save you hours of manually searching for the issue. This is also useful since some issues interact with each other, so running Xteq5 on a machine with a complete new issue might reveal something that helps you to identify the new issue faster.
 
 Because of this it is also important to understand that the best way to use Xteq5 is to have **one** folder (called _Compilation_ in Xteq5) for all your tests and assets, even if the requirements differ between locations, departments or computers. 
 
