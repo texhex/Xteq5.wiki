@@ -360,7 +360,7 @@ $Result
 
 ##<a name="assetvaluesintest">Using asset values from tests</a>
 
- In case you want to start several tests depending of a given configuration, you can of course check this in each test separately. However, you can also create one asset and use the result of this asset using the helper function `Get-XQAssetValue` (from module `Xteq5Helpers`). 
+ In case you want to start several tests depending of a given configuration, you can check this in each test separately. However, you can also create one asset and use the result of this asset using the helper function `Get-XQAssetValue` (from module `Xteq5Helpers`, automatically included). 
 
 * First, create an asset that retrieves the data:
 
@@ -376,20 +376,21 @@ $Result = @{Data = "n/a"; Name = "TotalSuperApp_Installed"; Text = "Is TotalSupe
 $Result
 ```
 
-* Access this value inside a test using `Get-TUAssetValue`:
+* Access this value inside a test using `Get-XQAssetValue`:
 
 ```powershell
 
 #Default is MAJOR because we expect TotalSuperApp to be installed
 $Result = @{ Data = "Major"; Text= "Is TotalSuperApp installed"}  
 
-#Retrieve the value from asset TotalSuperApp_Installed 
+
+#Retrieve the value from asset TotalSuperApp_Installed
 #Define $false as the default value if this asset is not available or did not return anything 
 $valueasset = Get-XQAssetValue " TotalSuperApp_Installed" $false
   
 if ($valueasset -eq $true) {    
-    $Result.Data="OK"; 
-    #TotalSuperApp_Installed reported $true
+    $Result.Data="OK";
+    $Result.Text="TotalSuperApp is installed, enjoy your trip" 
 } else {  
     #Either the asset TotalSuperApp_Installed didn’t find the software,
     #or we are running outside Xteq5
@@ -401,7 +402,7 @@ if ($valueasset -eq $true) {
 $Result 
 ```
 
-* `Get-TUAssetValue` uses the variable `$Xteq5Assets` (a hash table) which contains the values of all assets that were executed successful. It does not contain entries for assets that did not apply or where script errors were found.
+* `Get-XQAssetValue` uses the variable `$Xteq5Assets` (a hash table) which contains the values of all assets that were executed successful. It does not contain entries for assets that did not apply or where script errors were found.
 
 
 ##<a name="modules">Modules</a>
@@ -539,9 +540,16 @@ More details about WoW:
 
 
 
-
+<!-- List of links from Home.md-->
+[_readme_requirements]:https://github.com/texhex/Xteq5/blob/master/README.md#system-requirements
+[_readme_contribute]:https://github.com/texhex/Xteq5/blob/master/README.md#contributions
+[_downloads]: https://github.com/texhex/Xteq5/releases
+[_license]: https://github.com/texhex/Xteq5/blob/master/licenses/LICENSE.txt
+[_projecthome]: https://github.com/texhex/Xteq5/
 [_example1ise]:https://raw.githubusercontent.com/texhex/Xteq5/master/images/example1_ise.png
 [_example1report]:https://raw.githubusercontent.com/texhex/Xteq5/master/images/example1_report.png
+
+
 
 
 

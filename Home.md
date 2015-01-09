@@ -4,7 +4,7 @@ Welcome to the **Xteq5** wiki!
 
 * To download Xteq5, please go to [Releases][_downloads].
 
-* System requirements are documented in [README.md][_readme_requirements].
+* System requirements are documented in [Readme.md][_readme_requirements].
 
 ---
 
@@ -17,20 +17,21 @@ Welcome to the **Xteq5** wiki!
 
 * For silent install instructions (or to use it from a network path), see [[Setup customization]].
  
-* If you get errors about _Test-XQActive_ or _Get-XQAssetValue_, please see [[Helper functions]].
+* If you get errors about `Test-XQActive` or `Get-XQAssetValue`, please see [[Helper functions]].
 
 * To learn about some of the internal design decisions, see [[Design notes]].
 
 ----
 
 
-<!-- List of links -->
+<!-- List of links from Home.md-->
 [_readme_requirements]:https://github.com/texhex/Xteq5/blob/master/README.md#system-requirements
 [_readme_contribute]:https://github.com/texhex/Xteq5/blob/master/README.md#contributions
 [_downloads]: https://github.com/texhex/Xteq5/releases
 [_license]: https://github.com/texhex/Xteq5/blob/master/licenses/LICENSE.txt
 [_projecthome]: https://github.com/texhex/Xteq5/
-
+[_example1ise]:https://raw.githubusercontent.com/texhex/Xteq5/master/images/example1_ise.png
+[_example1report]:https://raw.githubusercontent.com/texhex/Xteq5/master/images/example1_report.png
 
 
 
