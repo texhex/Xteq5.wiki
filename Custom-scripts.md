@@ -416,7 +416,7 @@ $Result = @{ Data = "Major"; Text= "Is TotalSuperApp installed"}
 
 #Retrieve the value from asset TotalSuperApp_Installed
 #Define $false as the default value if this asset is not available or did not return anything 
-$valueasset = Get-XQAssetValue " TotalSuperApp_Installed" $false
+$valueasset = Get-XQAssetValue "TotalSuperApp_Installed" $false
   
 if ($valueasset -eq $true) {    
     $Result.Data="OK";
