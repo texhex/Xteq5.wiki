@@ -22,10 +22,11 @@ Imagine that your company is required to have _TotalSuperApp_ installed on each 
 $Result = @{Data = ""}
 
  if (test-path HKLM:\SOFTWARE\TotalSuperApp) {
-  $Result.Data=“OK“
-} else {
-  $Result.Data=“Fail“
-}
+    $Result.Data=“OK“
+ } else {
+    $Result.Data=“Fail“
+ }
+
 Write-Output $Result
 ```
 
