@@ -1,7 +1,7 @@
 
 Computer systems today are complex. Some years ago, if software **A** did not run, the reason was “**A** requires **B** and **B** is not installed”. Today it’s more like “**A** does not run because **B** is not working as the value **C** in **D** is not set by **E**”. 
 
-If you want to fix **A** you will search for other users that had the same problem, then try their solution and if it doesn’t work, repeat with the next search result. You repeat all this until you finally are able to track **E** as the reason why **A** foes not work. This process can be time consuming. 
+If you want to fix **A** you will search for other users that had the same problem, then try their solution and if it doesn’t work, repeat with the next search result. You repeat all this until you finally are able to track **E** as the reason why **A** does not work. This process can be time consuming. 
 
 Using Xteq5, and given that the necessary test exist, all you need to do is to start it and click a button. Xteq5 will then test your computer for known issues and save the result. The generated HTML report ([Example][_examplereport]) then informs you that **E** is broken and you can fix it directly without checking all the components in between.
 

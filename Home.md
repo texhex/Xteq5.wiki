@@ -14,10 +14,8 @@ Welcome to the **Xteq5** wiki!
 
 * For silent install instructions (or to use it from a network path), see [[Setup customization]].
 
-* CLI docs go here  
+* _CLI docs go here_  
  
----
-
 * For a description how to create your own assets and tests, see [[Custom scripts]].
 
 * Want to contribute? Awesome! Please see [Contribute][_readme_contribute].
@@ -42,6 +40,8 @@ Welcome to the **Xteq5** wiki!
 [_texhexgithub]:https://github.com/texhex/
 [_texhexhomepage]:http://www.texhex.info/
 [_examplereport]:http://texhex.github.io/Xteq5/examplereport.html
-
+[_wiki]: https://github.com/texhex/xteq5/wiki
+[_wiki_howto]: https://github.com/texhex/xteq5/wiki/How-to-use
+[_wiki_customscripts]: https://github.com/texhex/xteq5/wiki/Custom-scripts
 
 

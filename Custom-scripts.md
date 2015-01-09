@@ -1,8 +1,8 @@
 Xteq5 is designed for extensibility using PowerShell scripts. At the end, all it does is executing normal PowerShell scripts (_*.ps1_) and presenting the result in a (hopefully) user friendly way.
 
-It supports Assets, which collect information about the environment/computer and Tests, that check if something is as expected or not. Shared code can be stored in standard PowerShell modules. 
+It supports **Assets**, which collect information about the environment/computer and **Tests**, that check if something is as expected or not. Shared code can be stored in standard PowerShell modules. 
 
-To develop your own asset or test, you can use the PowerShell script environment of your choice as the scripts will run fine outside Xteq5.
+To develop your own asset or test, you can use the PowerShell script environment of your choice as the scripts will run fine outside Xteq5. The script is only required to return a hash table with the key `Data` which will be used as the result. The hash table can also contain `Name` and/or `Text`. What they do is explained later.
 
 **Asset executed using PowerShell ISE:**
 * ![ise result][_example1ise] 
@@ -10,9 +10,11 @@ To develop your own asset or test, you can use the PowerShell script environment
 **Same script inside the Xteq5 HTML report:**
 * ![report result][_example1report] 
 
-Please use *PowerShell ISE* (_%windir%\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe_) or *PowerGUI* (http://www.powergui.org) to develop your scripts. Notepad.exe and running Xteq5 after each change is only something for people that like pain.
+Please use [PowerShell ISE](http://technet.microsoft.com/en-us/library/dd315244.aspx) or [PowerGUI](http://www.powergui.org) to develop your scripts. Notepad.exe and running Xteq5 after each change is only something for people that like pain.
 
-The script is only required to return a hash table with the key `Data` which will be used as the result. The hash table can also contain `Name` and/or `Text`. What they do is explained later.
+##<a name="concept">Concept</a>
+
+
 
 
 ##<a name="bestpractices">Best Practices Header</a>
