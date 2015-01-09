@@ -1,5 +1,7 @@
 Welcome to the **Xteq5** wiki!
 
+<!-- Remember to update the sidebar -->
+
 ---
 
 * To download Xteq5, please go to [Releases][_downloads].
@@ -10,15 +12,18 @@ Welcome to the **Xteq5** wiki!
 
 ---
 
+* For silent install instructions (or to use it from a network path), see [[Setup customization]].
+
+* CLI docs go here  
+ 
+---
+
 * For a description how to create your own assets and tests, see [[Custom scripts]].
 
 * Want to contribute? Awesome! Please see [Contribute][_readme_contribute].
 
 ---
 
-
-* For silent install instructions (or to use it from a network path), see [[Setup customization]].
- 
 * If you get errors about `Test-XQActive` or `Get-XQAssetValue`, please see [[Helper functions]].
 
 * To learn about some of the internal design decisions, see [[Design notes]].
@@ -34,6 +39,9 @@ Welcome to the **Xteq5** wiki!
 [_projecthome]: https://github.com/texhex/Xteq5/
 [_example1ise]:https://raw.githubusercontent.com/texhex/Xteq5/master/images/example1_ise.png
 [_example1report]:https://raw.githubusercontent.com/texhex/Xteq5/master/images/example1_report.png
+[_texhexgithub]:https://github.com/texhex/
+[_texhexhomepage]:http://www.texhex.info/
+[_examplereport]:http://texhex.github.io/Xteq5/examplereport.html
 
 
 

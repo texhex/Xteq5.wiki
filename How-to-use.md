@@ -1,5 +1,25 @@
 
-text
+Computer systems today are complex. Some years ago, if software **A** did not run, the reason was “**A** requires **B** and **B** is not installed”. Today it’s more like “**A** does not run because **B** is not working as the value **C** in **D** is not set by **E**”. 
+
+If you want to fix **A** you will search for other users that had the same problem, then try their solution and if it doesn’t work, repeat with the next search result. You repeat all this until you finally are able to track **E** as the reason why **A** foes not work. This process can be time consuming. 
+
+Using Xteq5, and given that the necessary test exist, all you need to do is to start it and click a button. Xteq5 will then test your computer for known issues and save the result. The generated HTML report ([Example][_examplereport]) then informs you that **E** is broken and you can fix it directly without checking all the components in between.
+
+This process makes every more sense on computers of bigger companies where dozens of components need to work together to enable you to get your work done. Your administrator can extend Xteq5 to include tests especially for your company, see [[Custom scripts]].
+
+The generated HTML report can also be forwarded by just copying the entire URL from the address bar and pasting it into the “Insert file” dialog of your email or chat application.
 
 
-Blah Blah
+
+<!-- List of links from Home.md-->
+[_readme_requirements]:https://github.com/texhex/Xteq5/blob/master/README.md#system-requirements
+[_readme_contribute]:https://github.com/texhex/Xteq5/blob/master/README.md#contributions
+[_downloads]: https://github.com/texhex/Xteq5/releases
+[_license]: https://github.com/texhex/Xteq5/blob/master/licenses/LICENSE.txt
+[_projecthome]: https://github.com/texhex/Xteq5/
+[_example1ise]:https://raw.githubusercontent.com/texhex/Xteq5/master/images/example1_ise.png
+[_example1report]:https://raw.githubusercontent.com/texhex/Xteq5/master/images/example1_report.png
+[_texhexgithub]:https://github.com/texhex/
+[_texhexhomepage]:http://www.texhex.info/
+[_examplereport]:http://texhex.github.io/Xteq5/examplereport.html
+
