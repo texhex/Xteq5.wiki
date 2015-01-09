@@ -2,9 +2,9 @@
 
 [[Wiki Home|Home]]
 
-[Downloads][1]
+[Downloads][_downloads]
 
-[License][2]
+[License][_license]
 
 [[Custom scripts]]
 

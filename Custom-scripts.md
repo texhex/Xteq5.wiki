@@ -26,7 +26,7 @@ However, it is recommended that you add this header to your script as it makes t
 #(Version of script)
 
 #This script requires PowerShell 4.0 or higher 
-#require -version 4.0
+#requires -version 4.0
 
 #Guard against common code errors
 Set-StrictMode -version 2.0
@@ -42,11 +42,11 @@ The first two lines there should contain some data about the author and at least
 #v1.0
 ```
 
-**#require:** Defined which minimum PowerShell version is required to execute this script. For more details, please see [#requires your scripts](http://blogs.msdn.com/b/powershell/archive/2009/02/06/requires-your-scripts.aspx).
+**#requires:** Defined which minimum PowerShell version is required to execute this script. For more details, please see [#requires your scripts](http://blogs.msdn.com/b/powershell/archive/2009/02/06/requires-your-scripts.aspx).
 
 ```PowerShell
 #This script requires PowerShell 4.0 or higher 
-#require -version 4.0
+#requires -version 4.0
 ```
 
 **Set-StrictMode:** Out of the box, PowerShell does not enforce coding rules. For example, if you declare a variable `$tempData="important"` but have a typo when trying to use it (`$zempData`), PowerShell will assume that you want to create a new variable named `$zempData`. 
