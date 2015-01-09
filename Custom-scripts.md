@@ -2,18 +2,46 @@ Xteq5 is designed for extensibility using PowerShell scripts. At the end, all it
 
 It supports **Assets**, which collect information about the environment/computer and **Tests**, that check if something is as expected or not. Shared code can be stored in standard PowerShell modules. 
 
-To develop your own asset or test, you can use the PowerShell script environment of your choice as the scripts will run fine outside Xteq5. The script is only required to return a hash table with the key `Data` which will be used as the result. The hash table can also contain `Name` and/or `Text`. What they do is explained later.
+To develop your own asset or test, you can use the PowerShell script environment of your choice as the scripts will run fine outside Xteq5. The script is only required to return a hash table with the key `Data` which will be used as the result. 
 
 **Asset executed using PowerShell ISE:**
-* ![ise result][_example1ise] 
+![ise result][_example1ise] 
 
 **Same script inside the Xteq5 HTML report:**
-* ![report result][_example1report] 
+![report result][_example1report] 
 
 Please use [PowerShell ISE](http://technet.microsoft.com/en-us/library/dd315244.aspx) or [PowerGUI](http://www.powergui.org) to develop your scripts. Notepad.exe and running Xteq5 after each change is only something for people that like pain.
 
 ##<a name="concept">Concept</a>
 
+The basic idea behind Xteq5 is that you do not debug each issue manually, but instead create a **Test** (a PowerShell script) to check if a condition is as expected (Test succeeds) or not (Test fails). 
+
+Imagine that your company is required to have _TotalSuperApp_ installed on each PC. Given that you can detect this software by the registry path `HKLM\Software\TotalSuperApp`, you can write a test like this:
+
+```powershell
+$Result = @{Data = ""}
+
+ if (test-path HKLM:\SOFTWARE\TotalSuperApp) {
+  $Result.Data=“OK“
+} else {
+  $Result.Data=“Fail“
+}
+Write-Output $Result
+```
+
+When `HKLM\SOFTWARE\TotalSuperApp` exists, OK is returned so everything is fine (OK). If the registrry path does not exist, the test fails (FAIL). 
+
+> **IMPORTANT:** This code is missing a lot of details and is only for illustration. DO NOT use it as a template. 
+
+Instead of trying to remember every issue you might have solved already, you simply create a test to check for this single issue. When another PC is reporting a problem, simply run Xteq5 and all tests will be executed in a few seconds. The report then informs you what is wrong.
+
+If you do this for each major issue you detect, you will have built a library of tests that are executed in seconds and save you hours of manually debugging. This is also useful since some issues interact with each other, so running Xteq5 on a machine with a complete new issue might reveal something that helps you to identify the new issue faster.
+
+Because of this it is also important to understand that the best way to use Xteq5 is to have **one** folder (called “Compilation” in Xteq5) for all your tests and assets, even if the requirements differ between locations, departments or computers. 
+
+Each test can also return “n/a” (The test does not apply), which indicates that this test does not need (or can) be executed. You can create an Asset (for example “Is HR Department”: True/False) and then access this value from a test and decide if the test should run or not. 
+
+Also please note that an **Asset** is not intend to be used to check for a something that is required. You can of course create an Asset “TotalSuperApp_Version” but if a version of TotalSuperApp is required, create a test that FAILS if the expected version is not installed. 
 
 
 
@@ -85,7 +113,7 @@ $MyNameIsBond_JamesBond
 
 ##<a name="asset">Asset script</a>
 
-An asset retrieves information about the environment (computer, user, software, settings etc.) and display it for the user to review. If data was returned, this data can also be retrieved by a test. All assets need to be saved to the `\assets` sub folder. 
+An asset retrieves information about the environment (computer, user, software, settings etc.) and display it for the user to review. If data was returned, this data can also be retrieved by a test. All assets need to be saved to the `\assets` sub folder of the compilation folder.  
 
 >**NOTE:** Assets can currently only return STRING, BOOL, INT or VERSION in `Data`. Any other data type will be brutally converted to string. 
 
@@ -196,7 +224,7 @@ $Result
 
 A test checks if a condition is in a wanted state, or not.  _Condition_ means anything you define, from registry values, software availability, directory existence up to the current state of a network adapter. Anything you can access with PowerShell can be used.
 
-All tests need to be saved to the `\tests` sub folder and can return the following:
+All tests need to be saved to the `\tests` sub folder of the compilation folder and can return the following:
 
 Status (Alias) | Meaning
 --- | --- 
@@ -249,7 +277,7 @@ At first glance, all that is needed is a single test that checks if `HKCU\Softwa
 * Even if the registry value exists, _TotalSuperApp_ might not be installed at all
 * _XEnhancements_ might not be installed at all 
  
-To check this correctly, a total of three tests are required:
+To check this correctly, a total of three tests is required:
 * _TotalSuperApp_ is installed (return MAJOR if not)
 * _XEnhancements_ is installed (return MAJOR if not)
 * ExtensionDllPath registry value exists and points to an existing file (return MAJOR if not)
