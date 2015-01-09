@@ -6,6 +6,8 @@ Welcome to the **Xteq5** wiki!
 
 * System requirements are documented in [Readme.md][_readme_requirements].
 
+* User documentation can be found in [[How to use]]
+
 ---
 
 * For a description how to create your own assets and tests, see [[Custom scripts]].
