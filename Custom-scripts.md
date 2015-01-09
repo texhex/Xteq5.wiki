@@ -22,9 +22,9 @@ Imagine that your company is required to have _TotalSuperApp_ installed on each 
 $Result = @{Data = ""}
 
  if (test-path HKLM:\SOFTWARE\TotalSuperApp) {
-    $Result.Data=“OK“
+    $Result.Data="OK"
  } else {
-    $Result.Data=“Fail“
+    $Result.Data="Fail"
  }
 
 Write-Output $Result
@@ -38,12 +38,11 @@ Instead of trying to remember every issue you might have solved already, you sim
 
 If you do this for each major issue you detect, you will have built a library of tests that are executed in seconds and save you hours of manually debugging. This is also useful since some issues interact with each other, so running Xteq5 on a machine with a complete new issue might reveal something that helps you to identify the new issue faster.
 
-Because of this it is also important to understand that the best way to use Xteq5 is to have **one** folder (called “Compilation” in Xteq5) for all your tests and assets, even if the requirements differ between locations, departments or computers. 
+Because of this it is also important to understand that the best way to use Xteq5 is to have **one** folder (called _Compilation_ in Xteq5) for all your tests and assets, even if the requirements differ between locations, departments or computers. 
 
 Each test can also return “n/a” (The test does not apply), which indicates that this test does not need (or can) be executed. You can create an Asset (for example “Is HR Department”: True/False) and then access this value from a test and decide if the test should run or not. 
 
 Also please note that an **Asset** is not intend to be used to check for a something that is required. You can of course create an Asset “TotalSuperApp_Version” but if a version of TotalSuperApp is required, create a test that FAILS if the expected version is not installed. 
-
 
 
 ##<a name="bestpractices">Best Practices Header</a>
