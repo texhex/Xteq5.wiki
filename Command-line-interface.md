@@ -34,11 +34,17 @@ Automation, Batch run etc.
 
 ##<a name="returncode">Return codes</a>
 
-        public const int ERROR_SUCCESS = 0; //Everything worked, no issues detected
-        public const int ERROR_INVALID_DATA = 13; //Execution worked, but at least one asset or test has the status FATAL, MAJOR or MINOR
-        public const int ERROR_BAD_COMMAND = 22; //Did not work at all. Wrong arguments, compilation folder not found, PowerShell broken etc.
+Depending on the result of the execution, Xteq5CLI.exe will return the following:
+
+**0 (ERROR_SUCCESS)**: Execution worked and no issues were detected
+
+**13 (ERROR_INVALID_DATA)**: Execution worked, but at least one asset or test has the status FATAL, MAJOR or MINOR
+
+**22 (ERROR_BAD_COMMAND)**: Something did not work at all: Path not found, wrong arguments, PowerShell broken etc.
 
  
+
+
 
 
 _(Here should be a clever code example of generating an XML report and then using PowerShell to check if the computer is pending a reboot and informing the user. But I forgot to include it.)_
