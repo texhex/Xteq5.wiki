@@ -4,31 +4,31 @@ Automation, Batch run etc.
 
 ##<a name="options">Parameters</a>
 
-`-Help`: Displays the help screen
+**-Help**: Displays the help screen
 
 ```Xteq5CLI.exe -Help```
 
 
-`-Run`: Required. Executes all scripts in a compilation path and returns if there were any issues detected (see **Return codes**). If used without `-File`, no report will be saved. 
+**-Run**: Required. Executes all scripts in a compilation path and returns if there were any issues detected (see **Return codes**). If used without `-File`, no report will be saved. 
 
 ```Xteq5CLI.exe -Run```
 
 
-`-Path`: Optional. Path to compilation that contains assets and test and should be executed. If missing, the default path from ProgramData is assumed.
+**-Path**: Optional. Path to compilation that contains assets and test and should be executed. If missing, the default path from ProgramData is assumed.
  
 ```Xteq5CLI.exe -Run -Path:\\server1\Xteq5Compilation\``` 
  
 
-`-Format XXX`: Optional. Format of the report that should be generated. If missing, `HTML` is assumed. If set, requires parameter `-File`.
+**-Format**: Optional. Format of the report that should be generated. If missing, `HTML` is assumed. If set, requires parameter `-Filename`.
 
 ```Xteq5CLI.exe -Run -Format HTML -Filename C:\Temp\Report.html"``` 
 
 
-`-Filename name`: Optional. Fully qualified filename of the generated report. 
+**-Filename**: Optional. Fully qualified filename of the generated report. 
 
 ```Xteq5CLI.exe -Run -Format HTML -Filename "C:\Temp Reports\The report.html"```
 
-`-Text text`: Optional. When used with `-Filename`, adds _text_ to the report to indentify the source or reason why the report was created.
+**-Text**: Optional. When used with `-Filename`, adds _value_ to the report to indentify the source or reason why the report was created. If set, requires parameter `-Filename`.
  
 ```Xteq5CLI.exe -Run -Format HTML -Filename "C:\Temp Reports\The report.html" -Text "From login.bat"```
 
