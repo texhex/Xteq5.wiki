@@ -19,7 +19,7 @@ Automation, Batch run etc.
 ```Xteq5CLI.exe -Run -Path:\\server1\Xteq5Compilation\``` 
  
 
-**-Format**: Optional. Format of the report that should be generated. If missing, `HTML` is assumed. If set, requires parameter `-Filename`.
+**-Format**: Optional. Format of the report that should be generated. If missing, `HTML` is assumed. If set, requires parameter `-Filename` to have an effect.
 
 ```Xteq5CLI.exe -Run -Format HTML -Filename C:\Temp\Report.html"``` 
 
@@ -28,7 +28,7 @@ Automation, Batch run etc.
 
 ```Xteq5CLI.exe -Run -Format HTML -Filename "C:\Temp Reports\The report.html"```
 
-**-Text**: Optional. When used with `-Filename`, adds _value_ to the report to indentify the source or reason why the report was created. If set, requires parameter `-Filename`.
+**-Text**: Optional. When used with `-Filename`, adds _value_ to the report to indentify the source or reason why the report was created. If set, requires parameter `-Filename` to have an effect.
  
 ```Xteq5CLI.exe -Run -Format HTML -Filename "C:\Temp Reports\The report.html" -Text "From login.bat"```
 
