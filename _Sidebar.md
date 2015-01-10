@@ -1,20 +1,20 @@
 <!-- Sidebar -->
 
-* [[Wiki Home|Home]]
+[[Wiki Home|Home]]
 
-* [Downloads][_downloads]
+[Downloads][_downloads]
 
-* [[How to use]]
+[[How to use]]
 
-* [[Setup customization]]
+[[Setup customization]]
 
-* [[Command line interface]
+[[Command line interface]]
 
-* [[Custom scripts]]
+[[Custom scripts]]
 
-* [[Design notes]]
+[[Design notes]]
 
-* [Repository][_home]
+[Repository][_home]
 
 
 
