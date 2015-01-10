@@ -1,5 +1,48 @@
 
-Blah Blah
+Automation, Batch run etc.
+
+
+##<a name="options">Parameters</a>
+
+`-Help`: Displays the help screen
+
+```Xteq5CLI.exe -Help```
+
+
+`-Run`: Required. Executes all scripts in a compilation path and returns if there were any issues detected (see **Return codes**). If used without `-File`, no report will be saved. 
+
+```Xteq5CLI.exe -Run```
+
+
+`-Path`: Optional. Path to compilation that contains assets and test and should be executed. If missing, the default path from ProgramData is assumed.
+ 
+```Xteq5CLI.exe -Run -Path:\\server1\Xteq5Compilation\``` 
+ 
+
+`-Format XXX`: Optional. Format of the report that should be generated. If missing, `HTML` is assumed. If set, requires parameter `-File`.
+
+```Xteq5CLI.exe -Run -Format HTML -Filename C:\Temp\Report.html"``` 
+
+
+`-Filename name`: Optional. Fully qualified filename of the generated report. 
+
+```Xteq5CLI.exe -Run -Format HTML -Filename "C:\Temp Reports\The report.html"```
+
+`-Text text`: Optional. When used with `-Filename`, adds _text_ to the report to indentify the source or reason why the report was created.
+ 
+```Xteq5CLI.exe -Run -Format HTML -Filename "C:\Temp Reports\The report.html" -Text "From login.bat"```
+
+##<a name="returncode">Return codes</a>
+
+        public const int ERROR_SUCCESS = 0; //Everything worked, no issues detected
+        public const int ERROR_INVALID_DATA = 13; //Execution worked, but at least one asset or test has the status FATAL, MAJOR or MINOR
+        public const int ERROR_BAD_COMMAND = 22; //Did not work at all. Wrong arguments, compilation folder not found, PowerShell broken etc.
+
+ 
+
+
+_(Here should be a clever code example of generating an XML report and then using PowerShell to check if the computer is pending a reboot and informing the user. But I forgot to include it.)_
+
 
 
 
