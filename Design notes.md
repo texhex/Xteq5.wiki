@@ -24,3 +24,5 @@ This page documents some of the design decision in Xteq5.
 [2]: http://msdn.microsoft.com/en-us/library/dd878324%28v=vs.85%29.aspx
 [3]: http://blogs.technet.com/b/privatecloud/archive/2013/08/30/introducing-powershell-desired-state-configuration-dsc.aspx
 [4]: http://technet.microsoft.com/en-us/library/hh847765.aspx
+
+
