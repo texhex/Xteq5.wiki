@@ -3,7 +3,7 @@
 
 Depending on your environment, you might want to run Xteq5 silently (without user interaction) and process the results. An example for this is a Group Policy that adds a Schedules Task to run Xteq5 each week and process the results with SQL Server Integration Services (SQLIS). 
 
-For this type of operation, `Xteq5CLI.exe` (Xteq5 Command Line Interface) exists. 
+For this type of operation `Xteq5CLI.exe` (_Xteq5 **C**ommand **L**ine **I**nterface_) exists. 
 
 
 ##<a name="options">Parameters</a>
