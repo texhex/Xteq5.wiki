@@ -23,9 +23,9 @@ For this type of operation, `Xteq5CLI.exe` (Xteq5 Command Line Interface) exists
 ```Xteq5CLI.exe -Run -Path "\\server1\Xteq5Compilation\"``` 
  
 
-**-Format**: Optional. Format of the report that should be generated. If missing, `HTML` is assumed. If set, requires parameter `-Filename` to have an effect.
+**-Format**: Optional. Format of the report that should be generated; allowed values are `HTML`, `XML` and `JSON`. If missing, `HTML` is assumed. Requires parameter `-Filename` to have an effect.
 
-```Xteq5CLI.exe -Run -Format HTML -Filename C:\Temp\Report.html"``` 
+```Xteq5CLI.exe -Run -Format XML -Filename C:\Temp\Report.xml"``` 
 
 
 **-Filename**: Optional. Fully qualified filename of the generated report. 
@@ -33,7 +33,7 @@ For this type of operation, `Xteq5CLI.exe` (Xteq5 Command Line Interface) exists
 ```Xteq5CLI.exe -Run -Format HTML -Filename "C:\Temp Reports\The report.html"```
 
 
-**-Text**: Optional. When used with `-Filename`, adds a custom text to the report to indentify the source or reason why the report was created. If set, requires parameter `-Filename` to have an effect.
+**-Text**: Optional. When used with `-Filename`, adds a custom text to the report to indentify the source or reason why the report was created. Requires parameter `-Filename` to have an effect.
  
 ```Xteq5CLI.exe -Run -Format HTML -Filename "C:\Temp Reports\The report.html" -Text "From login.bat"```
 
