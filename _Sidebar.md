@@ -8,7 +8,7 @@
 
 [[Setup customization]]
 
-[[Command line options|Command line interface]]
+[[Command line interface]]
 
 [[Custom scripts]]
 
