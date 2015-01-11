@@ -15,6 +15,8 @@ This page documents some of the design decision in Xteq5.
 
 - Because of _IndentedTextWriter_ Class used in _Xteq5.Engine_, we need FULL PERMISSION trust. I don't know if this is still an issue with .NET 4.5.
 
+- Because JSON does **not** allow comments (see [this answer][5] and [this one][6]), generating a JSON Report in Xteq5 does not use a template. Sorry.  
+
 - The project was in development as _Xteq5_ for a very long time and was intend to collect data (Assets), testing for issues and problems (Tests) and also perform changes (Tasks). The last part was finally abandoned and the project was then renamed to _TestUtil_. But this name was too generic, so it was renamed back to _Xteq5_ in January 2015.
 
 - That the classes within the source code often use smurf naming is because I fail at naming things.
@@ -24,5 +26,5 @@ This page documents some of the design decision in Xteq5.
 [2]: http://msdn.microsoft.com/en-us/library/dd878324%28v=vs.85%29.aspx
 [3]: http://blogs.technet.com/b/privatecloud/archive/2013/08/30/introducing-powershell-desired-state-configuration-dsc.aspx
 [4]: http://technet.microsoft.com/en-us/library/hh847765.aspx
-
-
+[5]: http://stackoverflow.com/a/244858/612954
+[6]: http://stackoverflow.com/a/4183018/612954
