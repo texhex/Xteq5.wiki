@@ -1,4 +1,4 @@
-## Silent installation and remove commands
+##<a name="commands">Silent installation and remove commands</a>
 
 * As setup tool [Inno Setup][1] is used.
 
@@ -10,7 +10,7 @@
  
  `start /wait "Remove" "C:\Program Files\Xteq5\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="%TEMP%\Xteq5_Remove_Log.txt"`
 
-## Installing Xteq5 to a network path
+##<a name="network">Installing Xteq5 to a network path</a>
 
 * Except some harmless registry settings, all the setup does it to copy some files. Therefore it’s completely OK to run Xteq5 from a network path. However, the performance will be greatly reduced since each file causes network traffic
 
@@ -40,7 +40,7 @@
 
 * For more advanced scenarios, you can use the parameter `FolderIsRelative`. If this value is true, Xteq5 will append `FolderPath` to the path it was started from. For example, if `FolderPath` is `..\..\files` and Xteq5.exe is located at `\\server\somepath\tools\Xteq5\32bit`, the resulting folder will be `\\server\somepath\tools\files`.
 
-## User configuration location
+##<a name="userfolder">User configuration location</a>
 
 *  The user configuration can be found in a sub folder in `"%HOMEPATH%\AppData\Local\Xteq5"` e.g. `C:\Users\User1\AppData\Local\Xteq5`
 
