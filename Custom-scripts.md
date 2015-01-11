@@ -30,7 +30,7 @@ $Result = @{Data = ""}
 Write-Output $Result
 ```
 
-When `HKLM\SOFTWARE\TotalSuperApp` exists, OK is returned so everything is fine. If the registrry path does not exist, the test fails (FAIL). 
+When `HKLM\SOFTWARE\TotalSuperApp` exists, OK is returned so everything is fine. If the registry path does not exist, the test fails (FAIL). 
 
 > **IMPORTANT:** This code is missing a lot of details and is only for illustration. DO NOT use it as a template. 
 
@@ -47,7 +47,7 @@ Also please note that an **Asset** is not intend to be used to check for a somet
 
 ##<a name="bestpractices">Best Practices Header</a>
 
-Beside that the script must return a hash table, there is no other requirement for a script to be executed successfully inside Xteq5.
+Beside that the script must return a hash table, there is no other requirement for a script to be executed successfully within Xteq5.
 
 However, it is recommended that you add this header to your script as it makes things a lot easier:
 
@@ -542,7 +542,7 @@ More details about WoW:
 * [32-bit and 64-bit Application Data in the Registry](http://msdn.microsoft.com/en-us/library/ms724072.aspx)
 * [Accessing 64 bit registry from 32 bit application](http://stackoverflow.com/a/10533865/612954)
 
->**NOTE:** Xteq5 contains a test (_-Executed as native process.ps1_) that fails if WoW64 is active. 
+>**NOTE:** Xteq5 also contains a test (_-Executed as native process.ps1_) that fails if WoW64 is active. 
 
 ##<a name="further">Further reading</a>
 
