@@ -1,5 +1,9 @@
 
-Automation, Batch run etc.
+##<a name="general">General</a>
+
+Depending on your environment, you might want to run Xteq5 silently (without user interaction) and process the results. An example for this is a Group Policy that adds a Schedules Task to run Xteq5 each week and process the results with SQL Server Integration Services (SQLIS). 
+
+For this type of operation, `Xteq5CLI.exe` (Xteq5 Command Line Interface) exists. 
 
 
 ##<a name="options">Parameters</a>
@@ -16,7 +20,7 @@ Automation, Batch run etc.
 
 **-Path**: Optional. Path to compilation that contains assets and test and should be executed. If missing, the default path from ProgramData is assumed.
  
-```Xteq5CLI.exe -Run -Path:\\server1\Xteq5Compilation\``` 
+```Xteq5CLI.exe -Run -Path "\\server1\Xteq5Compilation\"``` 
  
 
 **-Format**: Optional. Format of the report that should be generated. If missing, `HTML` is assumed. If set, requires parameter `-Filename` to have an effect.
