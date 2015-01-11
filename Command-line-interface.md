@@ -25,7 +25,7 @@ For this type of operation, `Xteq5CLI.exe` (Xteq5 Command Line Interface) exists
 
 **-Format**: Optional. Format of the report that should be generated; allowed values are `HTML`, `XML` and `JSON`. If missing, `HTML` is assumed. Requires parameter `-Filename` to have an effect.
 
-```Xteq5CLI.exe -Run -Format XML -Filename C:\Temp\Report.xml"``` 
+```Xteq5CLI.exe -Run -Format XML -Filename "C:\Temp\Report.xml"``` 
 
 
 **-Filename**: Optional. Fully qualified filename of the generated report. 

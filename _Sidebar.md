@@ -14,7 +14,7 @@
 
 [[Design notes]]
 
-[Repository][_home]
+[Project Home][_home]
 
 
 

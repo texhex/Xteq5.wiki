@@ -14,7 +14,7 @@ Welcome to the **Xteq5** wiki!
 
 * For silent install instructions (or to use it from a network path), see [[Setup customization]].
 
-* Xteq5 also has a [[Command line interface]] for automation (batch execution).    
+* Xteq5 also offers a [[Command line interface]] for automation (batch execution).    
  
 * For a description how to create your own assets and tests, see [[Custom scripts]].
 
