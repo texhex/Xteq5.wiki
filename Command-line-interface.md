@@ -28,7 +28,8 @@ Automation, Batch run etc.
 
 ```Xteq5CLI.exe -Run -Format HTML -Filename "C:\Temp Reports\The report.html"```
 
-**-Text**: Optional. When used with `-Filename`, adds _value_ to the report to indentify the source or reason why the report was created. If set, requires parameter `-Filename` to have an effect.
+
+**-Text**: Optional. When used with `-Filename`, adds a custom text to the report to indentify the source or reason why the report was created. If set, requires parameter `-Filename` to have an effect.
  
 ```Xteq5CLI.exe -Run -Format HTML -Filename "C:\Temp Reports\The report.html" -Text "From login.bat"```
 
@@ -43,7 +44,67 @@ Depending on the result of the execution, Xteq5CLI.exe will return the following
 **22 (ERROR_BAD_COMMAND)**: Something did not work at all: Path not found, wrong arguments, PowerShell broken etc.
 
  
+##<a name="example">Example script</a>
 
+This executes Xteq5CLI.exe using a script from the default installation location and checks the return code of Xteq5CLI.exe.   
+ 
+
+```bat
+REM First step is to find out if this is a x64 or a x86 machine.
+REM This happens in order to start the correct version (bitness match) of Xteq5CLI.
+
+SET BITNESS=64bit
+IF "%PROCESSOR_ARCHITECTURE%" == "x86" ( 
+	if not defined PROCESSOR_ARCHITEW6432 SET BITNESS=32bit
+)
+
+REM Clear errorlevel variable, just to be sure
+SET ERRORLEVEL=
+
+REM Since Xteq5 is always installed into the native ProgramFiles folder, we can use the path directly
+"C:\Program Files\Xteq5\%BITNESS%\Xteq5CLI.exe" -Run -Path "C:\dev\git\Xteq5\scripts" -Format XML -Filename "C:\Temp\result.xml" -Text "From BatchTestBAT"
+SET RETURN_CODE=%ERRORLEVEL%
+
+REM Write found RETURN CODE
+echo Error level is %RETURN_CODE%
+
+REM Check the result with a STRING operator to avoid side effects
+IF "%RETURN_CODE%"=="0" GOTO good
+IF "%RETURN_CODE%"=="13" GOTO issuesfound
+IF "%RETURN_CODE%"=="22" GOTO hell
+
+REM We expected that this line will not be executed because of the GOTO commands.
+REM If we are here, it means an unknown return code has been returned (e.g. 9009 for file not found). 
+REM Go to hell in this case.
+goto hell
+
+
+:good
+echo.
+echo All is good.
+echo.
+goto ENDE
+
+
+:issuesfound
+echo.
+echo Some issues were found
+echo.
+goto ENDE
+
+
+:hell
+echo.
+echo Fatal error during run!
+echo.
+goto ENDE
+
+
+
+:ENDE
+pause
+
+```
 
 
 
