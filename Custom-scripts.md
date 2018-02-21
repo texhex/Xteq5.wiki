@@ -12,7 +12,7 @@ To develop your own asset or test, you can use the PowerShell script environment
 
 Please use [PowerShell ISE](http://technet.microsoft.com/en-us/library/dd315244.aspx) or [PowerGUI](http://www.powergui.org) to develop your scripts. Notepad.exe and running Xteq5 after each change is only something for people that like pain.
 
-##<a name="concept">Concept</a>
+## <a name="concept">Concept</a>
 
 The basic idea behind Xteq5 is that you do not debug each issue manually, but instead create a **Test** (a PowerShell script) to check if a condition is as expected (Test succeeds) or not (Test fails). 
 
@@ -45,7 +45,7 @@ Each test can also return “n/a” (The test does not apply), which indicates t
 Also please note that an **Asset** is not intend to be used to check for a something that is required. You can of course create an Asset “TotalSuperApp_Version” but if a version of TotalSuperApp is required, create a test that FAILS if the expected version is not installed. 
 
 
-##<a name="bestpractices">Best Practices Header</a>
+## <a name="bestpractices">Best Practices Header</a>
 
 Beside that the script must return a hash table, there is no other requirement for a script to be executed successfully within Xteq5.
 
@@ -98,7 +98,7 @@ $ErrorActionPreference = 'Stop'
 Again, none of these commands are necessary and Xteq5 does not enforce them either (because of possible side effects); but it is **strongly recommended** to include them in your scripts.
 
 
-##<a name="resulthashtable">Result hash table name</a>
+## <a name="resulthashtable">Result hash table name</a>
 
 All examples use `$Result` as the variable name for the hash table that is returned, but this name is **NOT** required.
 
@@ -111,7 +111,7 @@ $MyNameIsBond_JamesBond
 ```
 
 
-##<a name="asset">Asset script</a>
+## <a name="asset">Asset script</a>
 
 An asset retrieves information about the environment (computer, user, software, settings etc.) and display it for the user to review. If data was returned, this data can also be retrieved by a test. All assets need to be saved to the `\assets` sub folder of the compilation folder.  
 
@@ -131,19 +131,19 @@ Please keep the following in mind when developing your own asset:
   * **DO NOT** return non informative data:
      * `$Return.Data = "0.0.0.0"`
 * An asset should be named in a positive manner:
- * `$Return.Name = "IsLaptop"`
- * `$Return.Data = $true`
+  * `$Return.Name = "IsLaptop"`
+  * `$Return.Data = $true`
   * **DO NOT** use a negated name as double negation can lead to confusion:
      * `$Return.Name = "IsNotADesktop"`
      * `$Return.Data = $true`
 * The name of an asset should make it clear what the assets shows:
- * `$Return.Name = "Graphics Card Type"`
- * **DO NOT** use a name that is only an acronym:
+  * `$Return.Name = "Graphics Card Type"`
+  * **DO NOT** use a name that is only an acronym:
     * `$Return.Name = "GPU"`
 * The filename of your asset should be descriptive  
- * `ACME GraphicsCard_Type.ps1`
- * `IsLaptop.ps1`
- * **DO NOT** use a filename that starts with **-** (minus)
+  * `ACME GraphicsCard_Type.ps1`
+  * `IsLaptop.ps1`
+  * **DO NOT** use a filename that starts with **-** (minus)
     * `-Wrong Free Memory.ps1`   
 * Please use the <a href="#best-practices-header">Best Practices Header</a> whenever possible
 
@@ -220,7 +220,7 @@ $Result
 
 
 
-##<a name="tests">Test script</a>
+## <a name="tests">Test script</a>
 
 A test checks if a condition is in a wanted state, or not.  _Condition_ means anything you define, from registry values, software availability, directory existence up to the current state of a network adapter. Anything you can access with PowerShell can be used.
 
@@ -239,7 +239,7 @@ Please keep the following in mind when developing your own tests:
 * A test should check one, and only one, condition:
   * A wrong result from a test can lead to more confusion than having no test at all. Hence, the smaller a test is, the less likely it contains a coding error that could lead to an incorrect result.
  * Always prefer several individual and smaller tests over one big test
-* If you test reports anything else than _Success_ or _Does not apply_, and the name of the test is not unambiguously, return a detailed description in `Text`
+ * If you test reports anything else than _Success_ or _Does not apply_, and the name of the test is not unambiguously, return a detailed description in `Text`
 * A test should be named in a positive manner:
  * `$Return.Name = "TotalSuperAppInstalled"`
  * `$Return.Data = $true`
@@ -262,7 +262,7 @@ Please keep the following in mind when developing your own tests:
 
 
 
-##<a name="testcorreclty">Writing tests correctly</a> 
+## <a name="testcorreclty">Writing tests correctly</a> 
 
 It is very important to think about the condition you want to check and if the result does really reflect the situation. 
 
@@ -283,7 +283,7 @@ To check this correctly, a total of three tests is required:
 * ExtensionDllPath registry value exists and points to an existing file (return MAJOR if not)
 
   
-##<a name="testexample">Test examples</a>
+## <a name="testexample">Test examples</a>
 
 To indicate that the test _Does not apply_, you can use an empty string, `n/a` or `$null`:  
 ```powershell
@@ -388,7 +388,7 @@ $Result.Text="Just an example"
 $Result
 ```
 
-##<a name="assetvaluesintest">Using asset values from tests</a>
+## <a name="assetvaluesintest">Using asset values from tests</a>
 
  In case you want to start several tests depending of a given configuration, you can check this in each test separately. However, you can also create one asset and use the result of this asset using the helper function `Get-XQAssetValue` (from module `Xteq5Helpers`, automatically included). 
 
@@ -435,7 +435,7 @@ $Result
 * `Get-XQAssetValue` uses the variable `$Xteq5Assets` (a hash table) which contains the values of all assets that were executed successful. It does not contain entries for assets that did not apply or where script errors were found.
 
 
-##<a name="modules">Modules</a>
+## <a name="modules">Modules</a>
 
 * If you find yourself writing the same code over and over again, you can also create a `module`, put that code inside it and copy to the folder `modules`. This way, the custom functions are available directly in all assets or tests. 
 
@@ -450,7 +450,7 @@ if (Test-MPXModuleAvailable "NetAdapter") {
 ``` 
 
 
-##<a name="psvars">Variables</a>
+## <a name="psvars">Variables</a>
 
 When Xteq5 is executed, additonal variables are available.
 
@@ -524,7 +524,7 @@ write-warning "something did not work!".
 ```
 * The cmdlets `write-verbose` or `write-debug` can also be used, but please remember that these require changing `$VerbosePreference` or `$DebugPreference` before.
 
-##<a name="wow64">WoW64 woes</a>
+## <a name="wow64">WoW64 woes</a>
 
 When using a 64 bit version of Windows, 32 bit programs will be partially virtualized with a subsystem called **WoW64** (**W**indows 32-bit **o**n **W**indows **64**-bit). This is done to avoid that 32 bit applications change files or registry values that are reserved for 64 bit applications.
 
@@ -544,7 +544,7 @@ More details about WoW:
 
 >**NOTE:** Xteq5 also contains a test (_-Executed as native process.ps1_) that fails if WoW64 is active. 
 
-##<a name="further">Further reading</a>
+## <a name="further">Further reading</a>
 
 **Return values and PowerShell streams**
 * [Understanding Streams, Redirection, and Write-Host in PowerShell](http://blogs.technet.com/b/heyscriptingguy/archive/2014/03/30/understanding-streams-redirection-and-write-host-in-powershell.aspx)
